@@ -15,34 +15,33 @@ public class CameraShake : MonoBehaviour
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerController>();
-        cinemachineCamera = GetComponent<CinemachineCamera>(); 
+        cinemachineCamera = GetComponent<CinemachineCamera>();
         ShakeController = cinemachineCamera.transform.GetComponent<CinemachineBasicMultiChannelPerlin>();
-        ShakeController.AmplitudeGain = intensity;
-        ShakeController.FrequencyGain = shakeTimer;
     }
-
-    public void StartShakeCamera()
-    {
-        
-        Invoke(nameof(StopShakeCamera), shakeTimer);
-
-    }
-    public void StopShakeCamera()
-    {
-        ShakeController.AmplitudeGain = 0;
-    }
-
-    // Update is called once per frame
     void Update()
     {
-     if (shakeTimer > 0)
+        ShakeController.AmplitudeGain = intensity;
+        ShakeController.FrequencyGain = shakeTimer;
+        if (shakeTimer > 0)
         {
-            shakeTimer -= Time.deltaTime;
+            shakeTimer -= Time.smoothDeltaTime;
             if (shakeTimer <= 0f)
             {
                 shakeTimer = 0f;
             }
         }
+    }
+
+
+    public void StartShakeCamera()
+    {
+
+        Invoke(nameof(StopShakeCamera), shakeTimer);
+
+    }
+    public void StopShakeCamera()
+    {
+        intensity = 0f;
     }
 
 }

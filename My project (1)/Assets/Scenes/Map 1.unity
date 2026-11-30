@@ -277930,6 +277930,7 @@ GameObject:
   - component: {fileID: 623124971}
   - component: {fileID: 623124970}
   - component: {fileID: 623124973}
+  - component: {fileID: 623124974}
   m_Layer: 0
   m_Name: CinemachineCamera
   m_TagString: Untagged
@@ -278043,6 +278044,20 @@ MonoBehaviour:
   AmplitudeGain: 0
   FrequencyGain: 0
   m_NoiseOffsets: {x: 0, y: 0, z: 0}
+--- !u!114 &623124974
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 623124969}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d9fb13598ac32e4b923c76f32a01c36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraShake
+  shakeTimer: 0
+  intensity: 0
 --- !u!1001 &624742143
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -762824,7 +762839,7 @@ MonoBehaviour:
   interactObject: {fileID: 0}
   pickupObj: {fileID: 0}
   gameManager: {fileID: 0}
-  cameraShake: {fileID: 0}
+  cameraShake: {fileID: 623124974}
   wood: 0
   metal: 0
   components: 0

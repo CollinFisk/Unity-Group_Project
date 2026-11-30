@@ -55,7 +55,7 @@ public class PlayerController : MonoBehaviour
         interactions = interactObject.GetComponent<Interactions>();
         rb = GetComponent<Rigidbody2D>();
         inputComponent = GetComponent<PlayerInput>();
-        lostHealthCheck = health;
+        lostHealthCheck = maxHealth;
 
     }
 
@@ -101,10 +101,10 @@ public class PlayerController : MonoBehaviour
     {
         if (lostHealthCheck > health)
         {
-            cameraShake.intensity = 3f;
-            cameraShake.shakeTimer = 10f;
+            cameraShake.intensity = 3;
+            cameraShake.shakeTimer = 0.25f;
             cameraShake.StartShakeCamera();
-
+            lostHealthCheck--;
         }
         Vector3 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         mousePos.z = transform.position.z;
