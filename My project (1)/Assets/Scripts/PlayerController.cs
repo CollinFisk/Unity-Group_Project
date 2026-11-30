@@ -188,6 +188,22 @@ public class PlayerController : MonoBehaviour
                 if (pickupObj.TryGetComponent<ShopTemplate>(out var script))
                 {
                     gameManager.GetComponent<GameManager>().OpenMenu(script.menuIndex);
+                    if (!gameManager.GetComponent<GameManager>().menuOpen && script.openTab != null && script.itemOpen != null)
+                    {
+                        script.openTab.SetActive(false);
+                        script.itemOpen = null;
+                        script.openTab = null;
+
+                        script.infoActive = false;
+                        script.infoPanel.SetActive(script.infoActive);
+                    }
+                }
+            }
+            else if (pickupObj.CompareTag("Teleporter") && context.started)
+            {
+                if (pickupObj.TryGetComponent<Teleporter>(out var script))
+                {
+                    script.Teleport();
                 }
             }
 
@@ -216,8 +232,15 @@ public class PlayerController : MonoBehaviour
             else if (context.performed)
                 currentRangedWeapon.Fire();
         }
-        else if (currentMeleeWeapon && context.performed && currentMeleeWeapon.canAttack)
+        else if (currentMeleeWeapon && currentMeleeWeapon.canAttack)
         {
+            Debug.Log(context.phase);
+            Debug.Log(context.startTime);
+            Debug.Log(context.time);
+            if (context.duration > 1.5)
+            {
+                Debug.Log("Heavy Attack Ready");
+            }
             currentMeleeWeapon.StartAttack();
         }
     }

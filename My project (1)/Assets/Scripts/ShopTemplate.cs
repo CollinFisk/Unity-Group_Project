@@ -14,6 +14,7 @@ public class ShopTemplate : MonoBehaviour
 {
     [Header("Context")]
     public PlayerController player;
+    public GameManager gameManager;
     public GameObject shopUI;
     public GameObject infoPanel;
     public TextMeshProUGUI costText;
@@ -60,6 +61,7 @@ public class ShopTemplate : MonoBehaviour
     void Awake()
     {
         player = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerController>();
+        gameManager = GameObject.Find("gameManager").GetComponent<GameManager>();
         itemSpawn = GetComponentInChildren<Transform>().gameObject;
         infoPanel = GameObject.Find("PurchaseInfo");
         contentBound = shopUI.GetComponentInChildren<Transform>().GetChild(2);
@@ -96,15 +98,15 @@ public class ShopTemplate : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (printing)
+        /*if (!gameManager.menuOpen)
         {
-            for (int i = 0; i < tabs.Length; i++)
-            {
-                //tabs[i].gameObject.SetActive(false);
-            }
+            openTab.SetActive(false);
+            itemOpen = null;
+            openTab = null;
 
+            infoActive = false;
             infoPanel.SetActive(infoActive);
-        }
+        }//*/
     }
 
     public void TabClick(int tab)
@@ -180,6 +182,7 @@ public class ShopTemplate : MonoBehaviour
                     player.wood -= element.items[itemIndex].woodCost;
                     player.metal -= element.items[itemIndex].metalCost;
                     player.components -= element.items[itemIndex].componentCost;
+                    costText.text = "Wood: " + player.wood + "/" + element.items[itemIndex].woodCost + "\nMetal: " + player.metal + "/" + element.items[itemIndex].metalCost + "\nComponents: " + player.components + "/" + element.items[itemIndex].componentCost;
                 }
             }
         }
