@@ -5,6 +5,8 @@ using UnityEngine;
 
 public class CameraShake : MonoBehaviour
 {
+    public FirstBoss boss;
+    public Transform bosscam; 
     private PlayerController player;
     private CinemachineCamera cinemachineCamera;
     private CinemachineBasicMultiChannelPerlin ShakeController;
@@ -30,8 +32,11 @@ public class CameraShake : MonoBehaviour
                 shakeTimer = 0f;
             }
         }
+        if (boss.bossStart)
+        cinemachineCamera.Lens.OrthographicSize = 12f;
+        cinemachineCamera.Target.TrackingTarget = bosscam;
     }
-
+    //-281.9902 y. 58.07191. Lens 12. 
 
     public void StartShakeCamera()
     {
