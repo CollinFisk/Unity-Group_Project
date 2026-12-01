@@ -19,6 +19,7 @@ TagManager:
   - EnemyAttackZone
   - NPC
   - Shop
+  - Teleporter
   layers:
   - Default
   - TransparentFX

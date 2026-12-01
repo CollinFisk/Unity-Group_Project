@@ -57,11 +57,17 @@ public class Interactions : MonoBehaviour
             canInteract = true;
             player.pickupObj = other.gameObject;
         }
+
+        if (other.CompareTag("Teleporter"))
+        {
+            canInteract = true;
+            player.pickupObj = other.gameObject;
+        }
     }
 
     private void OnTriggerExit2D(Collider2D other)
     {
-        if (other.CompareTag( "MeleeWeapon") || other.CompareTag( "RangedWeapon") || other.CompareTag( "Ammo") || other.CompareTag( "Health") || other.CompareTag("Shop"))
+        if (other.CompareTag("Teleporter") || other.CompareTag( "MeleeWeapon") || other.CompareTag( "RangedWeapon") || other.CompareTag( "Ammo") || other.CompareTag( "Health") || other.CompareTag("Shop"))
         {
             canInteract = false;
             player.pickupObj = null;
