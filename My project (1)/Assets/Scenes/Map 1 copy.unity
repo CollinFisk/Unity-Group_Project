@@ -1441,11 +1441,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9139516006193823992, guid: 20c2259c6d8d8104fbcef886434c8139, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -259.997
+      value: -4.7753296
       objectReference: {fileID: 0}
     - target: {fileID: 9139516006193823992, guid: 20c2259c6d8d8104fbcef886434c8139, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 60.174824
+      value: 0.9528358
       objectReference: {fileID: 0}
     - target: {fileID: 9139516006193823992, guid: 20c2259c6d8d8104fbcef886434c8139, type: 3}
       propertyPath: m_LocalPosition.z
@@ -183656,7 +183656,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -259.8, y: 58.8, z: -10}
+  m_LocalPosition: {x: 0.01, y: 0, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -185157,8 +185157,6 @@ GameObject:
   - component: {fileID: 623124972}
   - component: {fileID: 623124971}
   - component: {fileID: 623124970}
-  - component: {fileID: 623124974}
-  - component: {fileID: 623124973}
   m_Layer: 0
   m_Name: CinemachineCamera
   m_TagString: Untagged
@@ -185249,43 +185247,12 @@ Transform:
   m_GameObject: {fileID: 623124969}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -259.8, y: 58.8, z: -10}
+  m_LocalPosition: {x: 0.01, y: 0, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &623124973
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 623124969}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5d9fb13598ac32e4b923c76f32a01c36, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CameraShake
-  shakeTimer: 0.5
-  intensity: 100
---- !u!114 &623124974
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 623124969}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 68bb026fafb42b14791938953eaace77, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineBasicMultiChannelPerlin
-  NoiseProfile: {fileID: 11400000, guid: 69ce8388f6785dd4c8c39915efece2f4, type: 2}
-  PivotOffset: {x: 0, y: 0, z: 0}
-  AmplitudeGain: 1
-  FrequencyGain: 1
-  m_NoiseOffsets: {x: 0, y: 0, z: 0}
 --- !u!1001 &624742143
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -189053,11 +189020,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 08f7469aa1f48ec4ba92647926760edf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FirstBoss
-  bossStart: 0
   maxHealth: 400
   health: 400
   attackCooldown: 1
-  moveColliderCooldown: 0
   TvAttackEnabled: 0
   TvEnabledTime: 3
   SpawnedLasersCount: 1
@@ -189077,7 +189042,7 @@ MonoBehaviour:
   junkGameObject: {fileID: 6873302947061798300, guid: 55e3489912ce4714a8be9cacb58b9002, type: 3}
   junkTarget: {fileID: 5571709385454168638, guid: ad01330eb584c0246b2ead6c64ca810f, type: 3}
   canAttack: 0
-  secondPhase: 0
+  isSecondPhase: 0
   bossDefeated: 0
   TvEnabledTimePhase2: 0
   summonCountPhase2: 0
@@ -190748,11 +190713,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7383248918168877096, guid: 7374d613de1fe0f44b18eab40dbe2ae7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -251
+      value: 4.221676
       objectReference: {fileID: 0}
     - target: {fileID: 7383248918168877096, guid: 7374d613de1fe0f44b18eab40dbe2ae7, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 60.3
+      value: 1.0780115
       objectReference: {fileID: 0}
     - target: {fileID: 7383248918168877096, guid: 7374d613de1fe0f44b18eab40dbe2ae7, type: 3}
       propertyPath: m_LocalPosition.z
@@ -488455,10 +488420,6 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: f28a13d9-ac94-4b51-a3ae-2d3098722fb9
     m_ActionName: 'Player/Navigate[/Keyboard/w,/Keyboard/upArrow,/Keyboard/s,/Keyboard/downArrow,/Keyboard/a,/Keyboard/leftArrow,/Keyboard/d,/Keyboard/rightArrow]'
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: c14a3ae5-9fff-4e1c-bc33-3b6f0d3fab44
-    m_ActionName: 'Player/Pause[/Keyboard/escape]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player
@@ -488478,9 +488439,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   health: 100
   maxHealth: 100
-  speed: 5
-  lostHealthCheck: 0
   filledWeaponSlots: 0
+  speed: 5
   attacking: 0
   currentMeleeWeapon: {fileID: 0}
   currentRangedWeapon: {fileID: 0}
@@ -488492,7 +488452,6 @@ MonoBehaviour:
   interactObject: {fileID: 0}
   pickupObj: {fileID: 0}
   gameManager: {fileID: 0}
-  cameraShake: {fileID: 623124973}
   wood: 0
   metal: 0
   components: 0
@@ -488567,7 +488526,7 @@ Transform:
   m_GameObject: {fileID: 2105911992}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -259.8, y: 58.8, z: 0}
+  m_LocalPosition: {x: 0.01, y: -0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
