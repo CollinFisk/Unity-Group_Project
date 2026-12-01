@@ -276219,7 +276219,7 @@ Camera:
     height: 1
   near clip plane: 0.01
   far clip plane: 3160
-  field of view: 34
+  field of view: 55
   orthographic: 1
   orthographic size: 5.5
   m_Depth: -1
@@ -276272,18 +276272,18 @@ MonoBehaviour:
   UpdateMethod: 2
   BlendUpdateMethod: 1
   LensModeOverride:
-    Enabled: 0
-    DefaultMode: 2
+    Enabled: 1
+    DefaultMode: 1
   DefaultBlend:
     Style: 1
-    Time: 2
+    Time: 1
     CustomCurve:
       serializedVersion: 2
       m_Curve: []
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-  CustomBlends: {fileID: 0}
+  CustomBlends: {fileID: 11400000, guid: 88b35348abcacd84d980a63aae16e04d, type: 2}
 --- !u!1001 &521037925
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -278013,8 +278013,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
   Priority:
-    Enabled: 0
-    m_Value: 0
+    Enabled: 1
+    m_Value: 1
   OutputChannel: 1
   StandbyUpdate: 2
   m_StreamingVersion: 20241001
@@ -278024,12 +278024,12 @@ MonoBehaviour:
     LookAtTarget: {fileID: 0}
     CustomLookAtTarget: 0
   Lens:
-    FieldOfView: 34
+    FieldOfView: 55
     OrthographicSize: 5.5
     NearClipPlane: 0.01
     FarClipPlane: 3160
     Dutch: 0
-    ModeOverride: 0
+    ModeOverride: 1
     PhysicalProperties:
       GateFit: 2
       SensorSize: {x: 21.946, y: 16.002}
@@ -278084,13 +278084,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 623124969}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5d9fb13598ac32e4b923c76f32a01c36, type: 3}
+  m_Script: {fileID: 11500000, guid: 6801179b7034f1540ba7f81c1ffb7cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraShake
   boss: {fileID: 0}
-  bosscam: {fileID: 614985409}
+  bosscam: {fileID: 1097935441}
   shakeTimer: 0
   intensity: 0
+  currentZoom: 5.5
+  targetZoom: 5.5
+  zoomSpeed: 0.1
 --- !u!1001 &624742143
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -762873,6 +762876,7 @@ MonoBehaviour:
   pickupObj: {fileID: 0}
   gameManager: {fileID: 0}
   cameraShake: {fileID: 623124974}
+  firstBoss: {fileID: 0}
   wood: 0
   metal: 0
   components: 0

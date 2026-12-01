@@ -12,6 +12,9 @@ public class CameraShake : MonoBehaviour
     private CinemachineBasicMultiChannelPerlin ShakeController;
     public float shakeTimer;
     public float intensity;
+    public float currentZoom;
+    public float targetZoom;
+    public float zoomSpeed;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -33,8 +36,21 @@ public class CameraShake : MonoBehaviour
             }
         }
         if (boss.bossStart)
-        cinemachineCamera.Lens.OrthographicSize = 12f;
-        cinemachineCamera.Target.TrackingTarget = bosscam;
+        {
+            targetZoom = 12f;
+            cinemachineCamera.Target.TrackingTarget = bosscam;
+        }
+
+        cinemachineCamera.Lens.OrthographicSize = currentZoom;
+        if (targetZoom < currentZoom)
+        {
+            currentZoom -= zoomSpeed;
+
+        }
+        if (targetZoom > currentZoom)
+        {
+            currentZoom += zoomSpeed;
+        }
     }
     //-281.9902 y. 58.07191. Lens 12. 
 

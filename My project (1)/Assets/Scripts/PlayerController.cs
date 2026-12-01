@@ -27,6 +27,8 @@ public class PlayerController : MonoBehaviour
     public GameObject pickupObj;
     public GameObject gameManager;
     public CameraShake cameraShake;
+    public FirstBoss firstBoss;
+
 
     private Rigidbody2D rb;
     private PlayerInput inputComponent;
@@ -55,8 +57,7 @@ public class PlayerController : MonoBehaviour
         interactions = interactObject.GetComponent<Interactions>();
         rb = GetComponent<Rigidbody2D>();
         inputComponent = GetComponent<PlayerInput>();
-        lostHealthCheck = maxHealth;
-
+        lostHealthCheck = maxHealth; 
     }
 
     private void OnEnable()
@@ -140,7 +141,12 @@ public class PlayerController : MonoBehaviour
             currentMeleeWeapon = null;
             currentRangedWeapon = null;
         }
-        
+        /*
+        if (firstBoss.bossStart)
+            {
+            cameraShake = C
+        }
+        */
     }
 
     private void EquipNextWeapon(InputAction.CallbackContext context)
