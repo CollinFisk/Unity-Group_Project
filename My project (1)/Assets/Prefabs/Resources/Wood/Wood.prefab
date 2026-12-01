@@ -29,8 +29,8 @@ Transform:
   m_GameObject: {fileID: 2521166659738571829}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5.478, y: -2.534, z: 0}
-  m_LocalScale: {x: 0.22139803, y: 0.6641941, z: 0.8855921}
+  m_LocalPosition: {x: -5.228, y: -2.409, z: 0}
+  m_LocalScale: {x: 1.3577476, y: 1.2197261, z: 0.8855921}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -81,11 +81,11 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1609584393
-  m_SortingLayer: 4
+  m_SortingLayer: 5
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.6679245, g: 0.45080152, b: 0, a: 1}
+  m_Sprite: {fileID: -2067898546876541913, guid: 4b196df827b67c242a3ae00ed735a78f, type: 3}
+  m_Color: {r: 1, g: 0.8097484, b: 0.41194963, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -149,7 +149,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 0.44, y: 0.45}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0

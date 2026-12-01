@@ -102,7 +102,7 @@ public class GameManager : MonoBehaviour
         }
         if (paused)
         {
-            
+            GameObject.Find("PauseMenu").SetActive(true);
             pausedText.text = "Paused";
             
 
