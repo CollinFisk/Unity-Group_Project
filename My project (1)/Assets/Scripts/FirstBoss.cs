@@ -56,6 +56,7 @@ public class FirstBoss : MonoBehaviour
     private void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player").transform;
+        bossCollider = GetComponent<BoxCollider2D>();
     }
     void Update()
     {
@@ -133,6 +134,11 @@ public class FirstBoss : MonoBehaviour
         spawnpos.y = -3.6f;
         spawnpos.z = 0f;
         yield return new WaitForSeconds(attackCooldown);
+        Vector3 colliderPos;
+        colliderPos.x = spawnPositions[Random.Range(0, spawnPositions.Length)];
+        colliderPos.y = 0;
+        colliderPos.z = 0;
+        bossCollider.offset = colliderPos;
         yield return new WaitForSeconds(moveColliderCooldown);
 
         for (int i = 0; i < SpawnedLasersCount; i++)

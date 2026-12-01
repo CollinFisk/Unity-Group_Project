@@ -189020,9 +189020,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 08f7469aa1f48ec4ba92647926760edf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FirstBoss
+  bossStart: 0
   maxHealth: 400
   health: 400
   attackCooldown: 1
+  moveColliderCooldown: 0
   TvAttackEnabled: 0
   TvEnabledTime: 3
   SpawnedLasersCount: 1
@@ -189042,7 +189044,7 @@ MonoBehaviour:
   junkGameObject: {fileID: 6873302947061798300, guid: 55e3489912ce4714a8be9cacb58b9002, type: 3}
   junkTarget: {fileID: 5571709385454168638, guid: ad01330eb584c0246b2ead6c64ca810f, type: 3}
   canAttack: 0
-  isSecondPhase: 0
+  secondPhase: 0
   bossDefeated: 0
   TvEnabledTimePhase2: 0
   summonCountPhase2: 0
@@ -190711,6 +190713,34 @@ PrefabInstance:
       propertyPath: projVelocity
       value: 1000
       objectReference: {fileID: 0}
+    - target: {fileID: 5899764387779398973, guid: 7374d613de1fe0f44b18eab40dbe2ae7, type: 3}
+      propertyPath: m_Size.x
+      value: 0.62
+      objectReference: {fileID: 0}
+    - target: {fileID: 5899764387779398973, guid: 7374d613de1fe0f44b18eab40dbe2ae7, type: 3}
+      propertyPath: m_Size.y
+      value: 0.0001
+      objectReference: {fileID: 0}
+    - target: {fileID: 5899764387779398973, guid: 7374d613de1fe0f44b18eab40dbe2ae7, type: 3}
+      propertyPath: m_Offset.y
+      value: 0.36
+      objectReference: {fileID: 0}
+    - target: {fileID: 7130533805007136111, guid: 7374d613de1fe0f44b18eab40dbe2ae7, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -7953227957191951791, guid: d39ac7024e352784c87b597a8b0ead15, type: 3}
+    - target: {fileID: 7383248918168877096, guid: 7374d613de1fe0f44b18eab40dbe2ae7, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2.08
+      objectReference: {fileID: 0}
+    - target: {fileID: 7383248918168877096, guid: 7374d613de1fe0f44b18eab40dbe2ae7, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 2.08
+      objectReference: {fileID: 0}
+    - target: {fileID: 7383248918168877096, guid: 7374d613de1fe0f44b18eab40dbe2ae7, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 2.08
+      objectReference: {fileID: 0}
     - target: {fileID: 7383248918168877096, guid: 7374d613de1fe0f44b18eab40dbe2ae7, type: 3}
       propertyPath: m_LocalPosition.x
       value: 4.221676
@@ -190725,19 +190755,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7383248918168877096, guid: 7374d613de1fe0f44b18eab40dbe2ae7, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: 7383248918168877096, guid: 7374d613de1fe0f44b18eab40dbe2ae7, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7383248918168877096, guid: 7374d613de1fe0f44b18eab40dbe2ae7, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7383248918168877096, guid: 7374d613de1fe0f44b18eab40dbe2ae7, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: 7383248918168877096, guid: 7374d613de1fe0f44b18eab40dbe2ae7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -190749,7 +190779,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7383248918168877096, guid: 7374d613de1fe0f44b18eab40dbe2ae7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
+      value: 90
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -488439,8 +488469,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   health: 100
   maxHealth: 100
-  filledWeaponSlots: 0
   speed: 5
+  lostHealthCheck: 0
+  filledWeaponSlots: 0
   attacking: 0
   currentMeleeWeapon: {fileID: 0}
   currentRangedWeapon: {fileID: 0}
@@ -488452,6 +488483,8 @@ MonoBehaviour:
   interactObject: {fileID: 0}
   pickupObj: {fileID: 0}
   gameManager: {fileID: 0}
+  cameraShake: {fileID: 0}
+  firstBoss: {fileID: 0}
   wood: 0
   metal: 0
   components: 0
