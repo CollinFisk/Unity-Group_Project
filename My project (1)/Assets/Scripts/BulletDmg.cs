@@ -23,7 +23,7 @@ public class BulletDmg : MonoBehaviour
         {
             if (other.gameObject.GetComponent<ObjectDestruction>() != null)
             {
-                other.gameObject.GetComponent<ObjectDestruction>().objectHealth -= bulletDmg;
+                other.gameObject.GetComponent<ObjectDestruction>().objectHealth -= (int)(bulletDmg * 0.15f);
 
                 other.gameObject.GetComponent<Rigidbody2D>().AddForce(transform.up * bulletKnockback);
 
@@ -39,7 +39,7 @@ public class BulletDmg : MonoBehaviour
 
             if (other.gameObject.GetComponent<WallDestroy>() != null)
             {
-                other.gameObject.GetComponent<WallDestroy>().objectHealth -= bulletDmg;
+                other.gameObject.GetComponent<WallDestroy>().objectHealth -= (int)(bulletDmg * 0.15f);
 
                 other.gameObject.GetComponent<Rigidbody2D>().AddForce(transform.up * bulletKnockback);
 
