@@ -117,7 +117,7 @@ MonoBehaviour:
   projLifespan: 4
   projVelocity: 150
   reloadCooldown: 2
-  rof: 0.75
+  rof: 0.1
   maxDmg: 25
   minDmg: 20
   clip: 10

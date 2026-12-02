@@ -2,6 +2,7 @@ using System.Linq;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Interactions;
 [RequireComponent(typeof(Rigidbody2D))]
 
 [RequireComponent(typeof(PlayerInput))]
@@ -100,6 +101,7 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+
         if (lostHealthCheck > health)
         {
             cameraShake.intensity = 3;
@@ -123,6 +125,11 @@ public class PlayerController : MonoBehaviour
                 //currentMeleeWeapon.gameObject.SetActive(true);
                 currentMeleeWeapon = activeWeapon.GetComponent<MeleeWeapons>();
                 currentRangedWeapon = null;
+
+                if(currentMeleeWeapon != null && currentMeleeWeapon.heavyAttack && Input.GetMouseButtonUp(0))
+                {
+                    currentMeleeWeapon.StartAttack();
+                } 
             }
             else if (activeWeapon.CompareTag("RangedWeapon"))
             {
@@ -151,6 +158,7 @@ public class PlayerController : MonoBehaviour
 
     private void EquipNextWeapon(InputAction.CallbackContext context)
     {
+        
         if (context.canceled && playerWeapons[0])
         {
             GameObject temp = playerWeapons[0];
@@ -229,7 +237,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    private void Attack(InputAction.CallbackContext context)
+    public void Attack(InputAction.CallbackContext context)
     {
         if (currentRangedWeapon)
         {
@@ -238,16 +246,17 @@ public class PlayerController : MonoBehaviour
             else if (context.performed)
                 currentRangedWeapon.Fire();
         }
-        else if (currentMeleeWeapon && currentMeleeWeapon.canAttack)
+        else if (currentMeleeWeapon /*&& context.started*/ && currentMeleeWeapon.canAttack)
         {
-            Debug.Log(context.phase);
-            Debug.Log(context.startTime);
-            Debug.Log(context.time);
-            if (context.duration > 1.5)
+            if (context.performed)
             {
-                Debug.Log("Heavy Attack Ready");
+                currentMeleeWeapon.heavyAttack = true;
             }
-            currentMeleeWeapon.StartAttack();
+            else if (context.canceled)
+            {
+                currentMeleeWeapon.StartAttack();
+            }
+            
         }
     }
 

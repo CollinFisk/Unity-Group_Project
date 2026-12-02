@@ -8,12 +8,14 @@ public class MeleeWeapons : MonoBehaviour
     private GameObject attackZone;
 
     public bool canAttack = false;
+    public bool heavyAttack = false;
     public bool equipped = false;
     public string weaponName;
     public int maxDmg;
     public int minDmg;
     public float knockbackForce;
 
+    public float heavyAttkCharge;
     public float SwingSpeed;
     public float SwingCooldown;
     [SerializeField] private float attackLingeringTime;
@@ -98,6 +100,7 @@ public class MeleeWeapons : MonoBehaviour
         canAttack = false;
         Invoke(nameof(StopSwing), SwingSpeed);
     }
+
     private void StopSwing()
     {
         attackZone.SetActive(true);
@@ -105,11 +108,14 @@ public class MeleeWeapons : MonoBehaviour
     }
     private void AttackCooldown()
     {
+        float cooldown = SwingCooldown;
+        if (heavyAttack) { cooldown *= 2f; }
         attackZone.SetActive(false);
-        Invoke(nameof(ResetCanAttack), SwingCooldown);
+        Invoke(nameof(ResetCanAttack), cooldown);
     }
     private void ResetCanAttack()
     {
         canAttack = true;
+        heavyAttack = false;
     }
 }

@@ -10,24 +10,30 @@ public class MeleeWeaponAttackPoint : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D other)
     {
-
+        int attackDmg = (int)(Random.Range(meleeWeapon.minDmg, meleeWeapon.maxDmg));
+        float knockback = meleeWeapon.knockbackForce;
+        if (meleeWeapon.heavyAttack)
+        {
+            attackDmg *= 2;
+            knockback *= 1.5f;
+        }
         if (other.gameObject.CompareTag("MeleeEnemy") && other == other.GetComponent<CapsuleCollider2D>())
         {
-            other.GetComponent<MeleeEnemy>().enemyHealth -= Random.Range(meleeWeapon.minDmg, meleeWeapon.maxDmg);
-            other.GetComponent<Rigidbody2D>().AddForce(transform.up * meleeWeapon.knockbackForce);
+            other.GetComponent<MeleeEnemy>().enemyHealth -= attackDmg;
+            other.GetComponent<Rigidbody2D>().AddForce(transform.up * knockback);
         }
         if (other.gameObject.CompareTag("RangedEnemy") && other == other.GetComponent<CapsuleCollider2D>())
         {
-            other.GetComponent<RangedEnemy>().enemyHealth -= Random.Range(meleeWeapon.minDmg, meleeWeapon.maxDmg);
-            other.GetComponent<Rigidbody2D>().AddForce(transform.up * meleeWeapon.knockbackForce);
+            other.GetComponent<RangedEnemy>().enemyHealth -= attackDmg;
+            other.GetComponent<Rigidbody2D>().AddForce(transform.up * knockback);
         }
         if (other.gameObject.CompareTag("Destroyable"))
         {
             if (other.GetComponent<ObjectDestruction>() != null)
             {
-                other.GetComponent<ObjectDestruction>().objectHealth -= (int)(Random.Range(meleeWeapon.minDmg, meleeWeapon.maxDmg) * 2);
+                other.GetComponent<ObjectDestruction>().objectHealth -= attackDmg * 2;
 
-                other.GetComponent<Rigidbody2D>().AddForce(transform.up * meleeWeapon.knockbackForce);
+                other.GetComponent<Rigidbody2D>().AddForce(transform.up * knockback);
 
                 other.GetComponent<ObjectDestruction>().healthbarVisible = true;
 
@@ -41,9 +47,9 @@ public class MeleeWeaponAttackPoint : MonoBehaviour
 
             if (other.GetComponent<WallDestroy>() != null)
             {
-                other.GetComponent<WallDestroy>().objectHealth -= (int)(Random.Range(meleeWeapon.minDmg, meleeWeapon.maxDmg) * 2);
+                other.GetComponent<WallDestroy>().objectHealth -= attackDmg * 2;
 
-                other.GetComponent<Rigidbody2D>().AddForce(transform.up * meleeWeapon.knockbackForce);
+                other.GetComponent<Rigidbody2D>().AddForce(transform.up * knockback);
 
                 other.GetComponent<WallDestroy>().healthbarVisible = true;
 
@@ -54,6 +60,7 @@ public class MeleeWeaponAttackPoint : MonoBehaviour
 
                 other.GetComponent<WallDestroy>().HealthVisible();
             }
+            //Debug.Log(attackDmg);
         }
     }
 }
