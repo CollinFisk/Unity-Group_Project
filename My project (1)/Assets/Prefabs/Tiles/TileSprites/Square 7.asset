@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: Square 7
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.Tilemaps.Tile
-  m_Sprite: {fileID: 7482667652216324306, guid: db750325989564987a34393247d883b4, type: 3}
+  m_Sprite: {fileID: 1161264357295329182, guid: cd9ea7a5ace058b47838141832693296, type: 3}
   m_Color: {r: 1, g: 0, b: 0.72469425, a: 1}
   m_Transform:
     e00: 1

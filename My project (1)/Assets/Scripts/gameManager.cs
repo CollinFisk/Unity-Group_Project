@@ -28,6 +28,7 @@ public class GameManager : MonoBehaviour
     public bool menuOpen = false;
     public bool paused = false;
     public bool gameOver = false;
+    public bool menuGameOver = false;
 
     public int enemyCount = 0;
     public int startEnemyCount = 0;
@@ -100,10 +101,11 @@ public class GameManager : MonoBehaviour
             else
                 pickupObjText.text = " ";
         }
+        ;
         if (paused)
         {
-            GameObject.Find("PauseMenu").SetActive(true);
-            pausedText.text = "Paused";
+            
+            pausedText.text = "PAUSED";
             
 
         }
@@ -112,7 +114,15 @@ public class GameManager : MonoBehaviour
 
         if (gameOver)
         {
-            gameOverText.text = "GAME OVER";
+            
+            gameOverText.text = "TRY AGAIN?";
+            if (!menuGameOver)
+            {
+                OpenMenu(1);
+                menuGameOver = true;
+            }
+                
+
         }
         else
             gameOverText.text = " ";
@@ -131,7 +141,7 @@ public class GameManager : MonoBehaviour
         if (!gameOver)
         {
             paused = !paused;
-
+            OpenMenu(0);
 
             if (paused)
             {
@@ -150,6 +160,7 @@ public class GameManager : MonoBehaviour
             Debug.Log("Level ID is too high: " + levelID);
         else
             SceneManager.LoadScene(levelID);
+        Time.timeScale = 1;
     }
 
     public void LoadNextLevel()
@@ -160,6 +171,7 @@ public class GameManager : MonoBehaviour
     public void MainMenu()
     {
         LoadLevel(0);
+        paused = false;
     }
 
     public void OpenMenu(int menuOpening)
@@ -173,4 +185,5 @@ public class GameManager : MonoBehaviour
     {
         Application.Quit();
     }
+    
 }
