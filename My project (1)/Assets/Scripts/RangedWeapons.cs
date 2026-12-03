@@ -111,6 +111,10 @@ public class RangedWeapons : MonoBehaviour
 
         player = null;
 
+        gameObject.GetComponent<Rigidbody2D>().linearVelocity = new Vector2Int(0, 0);
+        gameObject.GetComponent<Rigidbody2D>().angularVelocity = 0f;
+        gameObject.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Dynamic;
+        gameObject.GetComponent<Rigidbody2D>().AddForce(transform.up * 5000f);
     }
 
     public void Reload()

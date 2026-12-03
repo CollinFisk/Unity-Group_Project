@@ -237,7 +237,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    public void Attack(InputAction.CallbackContext context)
+    private void Attack(InputAction.CallbackContext context)
     {
         if (currentRangedWeapon)
         {
@@ -248,6 +248,7 @@ public class PlayerController : MonoBehaviour
         }
         else if (currentMeleeWeapon /*&& context.started*/ && currentMeleeWeapon.canAttack)
         {
+            //attackAction.
             if (context.performed)
             {
                 currentMeleeWeapon.heavyAttack = true;

@@ -277,7 +277,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7383248918168877096, guid: afbabc1cb2d8ce448b572a8c5ff6d010, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.7938304
+      value: -1.977
       objectReference: {fileID: 0}
     - target: {fileID: 7383248918168877096, guid: afbabc1cb2d8ce448b572a8c5ff6d010, type: 3}
       propertyPath: m_LocalPosition.z
@@ -994,7 +994,7 @@ HingeJoint2D:
   m_BreakAction: 3
   m_AutoConfigureConnectedAnchor: 1
   m_Anchor: {x: -0.49999988, y: -0.000003719171}
-  m_ConnectedAnchor: {x: -10.419998, y: -5.875}
+  m_ConnectedAnchor: {x: -10.214998, y: -5.9851255}
   m_UseConnectedAnchor: 1
   m_UseMotor: 0
   m_Motor:
@@ -1016,7 +1016,7 @@ Rigidbody2D:
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
-  m_Mass: 1
+  m_Mass: 0.0001
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_GravityScale: 0
@@ -1100,8 +1100,8 @@ Transform:
   m_GameObject: {fileID: 218999752}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: -10.42, y: -4.5, z: 0}
-  m_LocalScale: {x: 2.75, y: 0.41250002, z: 2.75}
+  m_LocalPosition: {x: -10.215, y: -4.5251, z: 0}
+  m_LocalScale: {x: 2.9200504, y: 0.41250002, z: 2.75}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
@@ -1168,10 +1168,10 @@ SpringJoint2D:
   m_BreakAction: 3
   m_AutoConfigureConnectedAnchor: 1
   m_Anchor: {x: 0, y: 0}
-  m_ConnectedAnchor: {x: -10.42, y: -4.5}
+  m_ConnectedAnchor: {x: -10.215, y: -4.5251}
   m_AutoConfigureDistance: 1
   m_Distance: 0.005
-  m_DampingRatio: 0.8
+  m_DampingRatio: 1
   m_Frequency: 1
 --- !u!114 &218999759
 MonoBehaviour:
@@ -4869,7 +4869,8 @@ MonoBehaviour:
   interactObject: {fileID: 0}
   pickupObj: {fileID: 0}
   gameManager: {fileID: 0}
-  cameraShake: {fileID: 0}
+  cameraShake: {fileID: 965575936}
+  firstBoss: {fileID: 0}
   wood: 0
   metal: 0
   components: 0
@@ -8607,6 +8608,8 @@ GameObject:
   - component: {fileID: 965575935}
   - component: {fileID: 965575934}
   - component: {fileID: 965575933}
+  - component: {fileID: 965575937}
+  - component: {fileID: 965575936}
   m_Layer: 0
   m_Name: CinemachineCamera
   m_TagString: Untagged
@@ -8703,6 +8706,42 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &965575936
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 965575932}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d9fb13598ac32e4b923c76f32a01c36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraShake
+  boss: {fileID: 0}
+  bosscam: {fileID: 0}
+  shakeTimer: 0
+  intensity: 0
+  currentZoom: 0
+  targetZoom: 0
+  zoomSpeed: 0
+--- !u!114 &965575937
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 965575932}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68bb026fafb42b14791938953eaace77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineBasicMultiChannelPerlin
+  NoiseProfile: {fileID: 11400000, guid: 69ce8388f6785dd4c8c39915efece2f4, type: 2}
+  PivotOffset: {x: 0, y: 0, z: 0}
+  AmplitudeGain: 0
+  FrequencyGain: 0
+  m_NoiseOffsets: {x: 0, y: 0, z: 0}
 --- !u!4 &973469641 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4904324240100725629, guid: ac33a025b92072c48b998476d79b5ce2, type: 3}
@@ -25690,11 +25729,7 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 5845932931873312283, guid: 20c2259c6d8d8104fbcef886434c8139, type: 3}
-      propertyPath: SwingSpeed
-      value: 0.25
-      objectReference: {fileID: 0}
-    - target: {fileID: 5845932931873312283, guid: 20c2259c6d8d8104fbcef886434c8139, type: 3}
-      propertyPath: SwingCooldown
+      propertyPath: heavyAttkCharge
       value: 0.75
       objectReference: {fileID: 0}
     - target: {fileID: 8604126676776944149, guid: 20c2259c6d8d8104fbcef886434c8139, type: 3}
@@ -25707,7 +25742,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9139516006193823992, guid: 20c2259c6d8d8104fbcef886434c8139, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -6.1332855
+      value: -7.221
       objectReference: {fileID: 0}
     - target: {fileID: 9139516006193823992, guid: 20c2259c6d8d8104fbcef886434c8139, type: 3}
       propertyPath: m_LocalPosition.z

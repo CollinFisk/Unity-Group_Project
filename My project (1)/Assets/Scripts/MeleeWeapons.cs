@@ -38,6 +38,14 @@ public class MeleeWeapons : MonoBehaviour
 
             gameObject.GetComponent<SpriteRenderer>().enabled = equipped;
         }
+        if (heavyAttack == true)
+        {
+            gameObject.GetComponent<SpriteRenderer>().color = Color.darkRed;
+        }
+        else
+        {
+            gameObject.GetComponent<SpriteRenderer>().color = Color.red;
+        }
 
     }
 
@@ -65,11 +73,12 @@ public class MeleeWeapons : MonoBehaviour
         canAttack = true;
 
         GetComponent<Collider2D>().isTrigger = true;
+        gameObject.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Kinematic;
     }
 
     public void Unequip()
     {
-        player.currentRangedWeapon = null;
+        //player.currentMeleeWeapon = null;
         player.GetComponent<PlayerController>().playerWeapons[0] = null;
         for (var i = 1; i < player.GetComponent<PlayerController>().playerWeapons.Length; i++)
         {
@@ -92,7 +101,10 @@ public class MeleeWeapons : MonoBehaviour
         GetComponent<Collider2D>().isTrigger = false;
 
         player = null;
-
+        gameObject.GetComponent<Rigidbody2D>().linearVelocity = new Vector2Int(0, 0);
+        gameObject.GetComponent<Rigidbody2D>().angularVelocity = 0f;
+        gameObject.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Dynamic;
+        gameObject.GetComponent<Rigidbody2D>().AddForce(transform.up * 5000f);
     }
 
     public void StartAttack()
