@@ -7,6 +7,8 @@ public class MeleeEnemy : MonoBehaviour
     public int enemyHealth;
     [SerializeField] private int enemyMaxHealth;
 
+    public bool stunned;
+    public float stunDuration;
     [SerializeField] private GameObject[] potentialDrops;
     [SerializeField] private int maxDrops;
     [SerializeField] private int minDrops = 1;
@@ -17,6 +19,11 @@ public class MeleeEnemy : MonoBehaviour
 
     void Update()
     {
+        if (stunned)
+        {
+            Invoke(nameof(Recover), stunDuration);
+        }
+
         if(enemyHealth <= 0)
         {
             Destroy(transform.gameObject);
@@ -74,5 +81,11 @@ public class MeleeEnemy : MonoBehaviour
             Destroy(collision.gameObject);
             enemyHealth--;
         }
+    }
+
+    private void Recover()
+    {
+        stunned = false;
+        gameObject.GetComponent<EnemyNav>().enabled = true;
     }
 }

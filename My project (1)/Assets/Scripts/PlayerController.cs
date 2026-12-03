@@ -16,6 +16,9 @@ public class PlayerController : MonoBehaviour
     [Header("Meta")]
     public int lostHealthCheck;
     public int filledWeaponSlots = 0;
+    public bool blocking = false;
+    public bool stunned = false;
+    public float stunDuration;
     [SerializeField] private bool attacking = false;
 
     [Header("References")]
@@ -41,6 +44,7 @@ public class PlayerController : MonoBehaviour
     private InputAction reloadAction;
     private InputAction dropAction;
     private InputAction equipNextWeaponAction;
+    private InputAction blockAction;
 
     [Header("Resources")]
     public int wood;
@@ -71,6 +75,7 @@ public class PlayerController : MonoBehaviour
             reloadAction = inputComponent.actions.FindAction("Reload");
             dropAction = inputComponent.actions.FindAction("Drop");
             equipNextWeaponAction = inputComponent.actions.FindAction("equipNextWeapon");
+            blockAction = inputComponent.actions.FindAction("Block");
 
             if (moveAction != null) { moveAction.performed += Move; moveAction.canceled += Move; }
             if (interactAction != null) interactAction.performed += Interact;
@@ -78,6 +83,7 @@ public class PlayerController : MonoBehaviour
             if (reloadAction != null) reloadAction.performed += Reload;
             if (dropAction != null) dropAction.performed += Drop;
             if (equipNextWeaponAction != null) equipNextWeaponAction.performed += EquipNextWeapon;
+            if (blockAction != null) { blockAction.performed += Block; blockAction.canceled += Block; }
 
         }
     }
@@ -90,17 +96,23 @@ public class PlayerController : MonoBehaviour
         if (reloadAction != null) reloadAction.performed -= Reload;
         if (dropAction != null) dropAction.performed -= Drop;
         if (equipNextWeaponAction != null) equipNextWeaponAction.performed -= EquipNextWeapon;
-
+        if (blockAction != null) { blockAction.performed -= Block; blockAction.canceled -= Block; }
 
     }
 
     void FixedUpdate()
     {
-        rb.linearVelocity = moveInput * speed;
+        if(!stunned)
+            rb.linearVelocity = moveInput * speed;
     }
 
     void Update()
     {
+        if (stunned)
+        {
+            Invoke(nameof(Recover), stunDuration);
+        }
+
 
         if (lostHealthCheck > health)
         {
@@ -246,9 +258,10 @@ public class PlayerController : MonoBehaviour
             else if (context.performed)
                 currentRangedWeapon.Fire();
         }
-        else if (currentMeleeWeapon /*&& context.started*/ && currentMeleeWeapon.canAttack)
+        else if (currentMeleeWeapon && currentMeleeWeapon.canAttack)
         {
-            //attackAction.
+            context.action.ApplyParameterOverride("hold:duration", currentMeleeWeapon.heavyAttkCharge);
+            
             if (context.performed)
             {
                 currentMeleeWeapon.heavyAttack = true;
@@ -261,11 +274,28 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    private void Recover()
+    {
+        stunned = false;
+    }
+
     private void Reload(InputAction.CallbackContext context)
     {
         if (currentRangedWeapon && !currentRangedWeapon.reloading)
         {
             currentRangedWeapon.Reload();
+        }
+    }
+
+    private void Block(InputAction.CallbackContext context)
+    {
+        if (currentMeleeWeapon && context.started)
+        {
+            blocking = true;
+        }
+        else if(currentMeleeWeapon && context.canceled)
+        {
+            blocking = false;
         }
     }
 

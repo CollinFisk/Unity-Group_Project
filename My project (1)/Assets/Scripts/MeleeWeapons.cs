@@ -10,9 +10,11 @@ public class MeleeWeapons : MonoBehaviour
     public bool canAttack = false;
     public bool heavyAttack = false;
     public bool equipped = false;
+    
     public string weaponName;
     public int maxDmg;
     public int minDmg;
+    public float knockbackMult;
     public float knockbackForce;
 
     public float heavyAttkCharge;
@@ -38,9 +40,16 @@ public class MeleeWeapons : MonoBehaviour
 
             gameObject.GetComponent<SpriteRenderer>().enabled = equipped;
         }
+
+        if(player.blocking == true)
+        {
+            canAttack = false;
+        }
+
         if (heavyAttack == true)
         {
             gameObject.GetComponent<SpriteRenderer>().color = Color.darkRed;
+            knockbackMult = 2f;
         }
         else
         {
@@ -109,8 +118,10 @@ public class MeleeWeapons : MonoBehaviour
 
     public void StartAttack()
     {
+        float speed = SwingSpeed;
+        if (heavyAttack) { speed = 0; }
         canAttack = false;
-        Invoke(nameof(StopSwing), SwingSpeed);
+        Invoke(nameof(StopSwing), speed);
     }
 
     private void StopSwing()
@@ -122,12 +133,12 @@ public class MeleeWeapons : MonoBehaviour
     {
         float cooldown = SwingCooldown;
         if (heavyAttack) { cooldown *= 2f; }
+        heavyAttack = false;
         attackZone.SetActive(false);
         Invoke(nameof(ResetCanAttack), cooldown);
     }
     private void ResetCanAttack()
     {
         canAttack = true;
-        heavyAttack = false;
     }
 }

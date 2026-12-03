@@ -205,8 +205,9 @@ MonoBehaviour:
   weaponName: 
   maxDmg: 15
   minDmg: 5
+  heavyKnockbackMult: 2
   knockbackForce: 5000
-  heavyAttkCharge: 0
+  heavyAttkCharge: 0.75
   SwingSpeed: 0.1
   SwingCooldown: 0.25
   attackLingeringTime: 0.05

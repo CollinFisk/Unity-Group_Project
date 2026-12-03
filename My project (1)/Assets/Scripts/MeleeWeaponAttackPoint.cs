@@ -15,11 +15,14 @@ public class MeleeWeaponAttackPoint : MonoBehaviour
         if (meleeWeapon.heavyAttack)
         {
             attackDmg *= 2;
-            knockback *= 1.5f;
+            knockback *= meleeWeapon.knockbackMult;
         }
         if (other.gameObject.CompareTag("MeleeEnemy") && other == other.GetComponent<CapsuleCollider2D>())
         {
             other.GetComponent<MeleeEnemy>().enemyHealth -= attackDmg;
+            other.GetComponent<MeleeEnemy>().stunned = true;
+            other.GetComponent<EnemyNav>().enabled = false;
+
             other.GetComponent<Rigidbody2D>().AddForce(transform.up * knockback);
         }
         if (other.gameObject.CompareTag("RangedEnemy") && other == other.GetComponent<CapsuleCollider2D>())
