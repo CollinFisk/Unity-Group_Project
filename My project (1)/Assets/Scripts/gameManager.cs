@@ -1,6 +1,8 @@
 using TMPro;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 using Slider = UnityEngine.UI.Slider;
 
 public class GameManager : MonoBehaviour
@@ -58,6 +60,14 @@ public class GameManager : MonoBehaviour
 
 
         enemyCount = startEnemyCount;
+
+        Resolution[] resolutions = Screen.resolutions;
+        foreach ( var res in resolutions)
+        {
+            Debug.Log(res.width + "x" + res.height + ":" + res.refreshRateRatio);
+        }
+        //GetComponent<Dropdown>().options = resolutions
+        
 
         //Clears all the menus off the screen incase some are active.
         for (var i = 0; i < menus.Length; i++)
@@ -185,5 +195,10 @@ public class GameManager : MonoBehaviour
     {
         Application.Quit();
     }
-    
+
+    public void AddItem(GUIContent content, bool on, GenericMenu.MenuFunction2 func, object userData)
+    {
+
+    }
+    //visuals (resolution fullscreen or not fullscreen), audio, controls/sensitivity, (maybe monitor Switching?).
 }
