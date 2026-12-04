@@ -185165,6 +185165,7 @@ GameObject:
   - component: {fileID: 623124972}
   - component: {fileID: 623124971}
   - component: {fileID: 623124970}
+  - component: {fileID: 623124974}
   - component: {fileID: 623124973}
   m_Layer: 0
   m_Name: CinemachineCamera
@@ -185278,9 +185279,26 @@ MonoBehaviour:
   bosscam: {fileID: 999475438}
   shakeTimer: 0
   intensity: 0
-  currentZoom: 0
-  targetZoom: 0
-  zoomSpeed: 0
+  currentZoom: 5.5
+  targetZoom: 5.5
+  zoomSpeed: 5
+--- !u!114 &623124974
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 623124969}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68bb026fafb42b14791938953eaace77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineBasicMultiChannelPerlin
+  NoiseProfile: {fileID: 11400000, guid: 69ce8388f6785dd4c8c39915efece2f4, type: 2}
+  PivotOffset: {x: 0, y: 0, z: 0}
+  AmplitudeGain: 0
+  FrequencyGain: 0
+  m_NoiseOffsets: {x: 717.4923, y: 168.5835, z: 620.9392}
 --- !u!1001 &624742143
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -190767,7 +190785,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4979808112588198081, guid: 7374d613de1fe0f44b18eab40dbe2ae7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 0.25
       objectReference: {fileID: 0}
     - target: {fileID: 4979808112588198081, guid: 7374d613de1fe0f44b18eab40dbe2ae7, type: 3}
       propertyPath: m_LocalPosition.y
@@ -479552,6 +479570,9 @@ Tilemap:
   - serializedVersion: 2
     m_RefCount: 28687
     m_Data: {fileID: 7482667652216324306, guid: db750325989564987a34393247d883b4, type: 3}
+  - serializedVersion: 2
+    m_RefCount: 0
+    m_Data: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
   m_TileMatrixArray:
   - serializedVersion: 2
     m_RefCount: 28687
@@ -488571,9 +488592,10 @@ MonoBehaviour:
   maxHealth: 100
   speed: 5
   lostHealthCheck: 0
-  takingKnockback: 0
-  KnockbackTime: 0
   filledWeaponSlots: 0
+  blocking: 0
+  stunned: 0
+  stunDuration: 0
   attacking: 0
   currentMeleeWeapon: {fileID: 0}
   currentRangedWeapon: {fileID: 0}
@@ -488592,6 +488614,8 @@ MonoBehaviour:
   components: 0
   totalResources: 0
   maxResources: 0
+  moveStates: 0
+  actionStates: 0
 --- !u!212 &2105911997
 SpriteRenderer:
   serializedVersion: 3

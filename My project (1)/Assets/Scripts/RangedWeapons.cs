@@ -78,9 +78,10 @@ public class RangedWeapons : MonoBehaviour
         }
         player.GetComponent<PlayerController>().playerWeapons[0] = gameObject;
         player.GetComponent<PlayerController>().filledWeaponSlots++;
+        transform.SetParent(player.weaponSlot);        
+        gameObject.GetComponent<Rigidbody2D>().SetRotation(player.weaponSlot.localRotation.z + 90f);
 
-        transform.SetParent(player.weaponSlot);
-        transform.SetPositionAndRotation(player.weaponSlot.position, player.weaponSlot.rotation);
+        transform.position = player.weaponSlot.position;
         canFire = true;
 
         GetComponent<Collider2D>().isTrigger = true;
@@ -105,16 +106,16 @@ public class RangedWeapons : MonoBehaviour
         }
         player.GetComponent<PlayerController>().filledWeaponSlots--;
 
-        transform.SetParent(null);
 
         GetComponent<Collider2D>().isTrigger = false;
 
-        player = null;
 
         gameObject.GetComponent<Rigidbody2D>().linearVelocity = new Vector2Int(0, 0);
         gameObject.GetComponent<Rigidbody2D>().angularVelocity = 0f;
         gameObject.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Dynamic;
-        gameObject.GetComponent<Rigidbody2D>().AddForce(transform.up * 5000f);
+        gameObject.GetComponent<Rigidbody2D>().AddForce(player.transform.up * 5000f);
+        transform.SetParent(null);
+        player = null;
     }
 
     public void Reload()

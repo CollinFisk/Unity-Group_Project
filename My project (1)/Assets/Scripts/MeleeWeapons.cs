@@ -41,11 +41,6 @@ public class MeleeWeapons : MonoBehaviour
             gameObject.GetComponent<SpriteRenderer>().enabled = equipped;
         }
 
-        if(player.blocking == true)
-        {
-            canAttack = false;
-        }
-
         if (heavyAttack == true)
         {
             gameObject.GetComponent<SpriteRenderer>().color = Color.darkRed;
@@ -77,6 +72,7 @@ public class MeleeWeapons : MonoBehaviour
         player.GetComponent<PlayerController>().playerWeapons[0] = gameObject;
         player.GetComponent<PlayerController>().filledWeaponSlots++;
 
+        player.weaponSlot.rotation = new Quaternion(0, 0, 0, 0);
         transform.SetPositionAndRotation(player.weaponSlot.position, player.weaponSlot.rotation);
         transform.SetParent(player.weaponSlot);
         canAttack = true;
@@ -97,24 +93,27 @@ public class MeleeWeapons : MonoBehaviour
                 player.GetComponent<PlayerController>().playerWeapons[i] = null;
             }
         }
-        
-        if(player.GetComponent<PlayerController>().playerWeapons[0] != null)
+
+        if (player.GetComponent<PlayerController>().playerWeapons[0] != null)
         {
             player.GetComponent<PlayerController>().playerWeapons[0].SetActive(true);
         }
 
         player.GetComponent<PlayerController>().filledWeaponSlots--;
 
-        transform.SetParent(null);
 
         GetComponent<Collider2D>().isTrigger = false;
 
-        player = null;
         gameObject.GetComponent<Rigidbody2D>().linearVelocity = new Vector2Int(0, 0);
         gameObject.GetComponent<Rigidbody2D>().angularVelocity = 0f;
         gameObject.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Dynamic;
-        gameObject.GetComponent<Rigidbody2D>().AddForce(transform.up * 5000f);
+        gameObject.GetComponent<Rigidbody2D>().AddForce(player.transform.up * 5000f);
+        transform.SetParent(null);        
+        player = null;
+
     }
+
+
 
     public void StartAttack()
     {

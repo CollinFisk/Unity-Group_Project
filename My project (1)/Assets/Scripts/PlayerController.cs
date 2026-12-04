@@ -1,8 +1,27 @@
+using NUnit.Framework.Constraints;
 using System.Linq;
 using Unity.Cinemachine;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Interactions;
+using UnityEngine.UIElements;
+
+
+public enum PlayerMoveStates
+{
+    FullStunned,
+    CanMove,
+    CannotMove
+}
+public enum PlayerActionStates
+{
+    Blocking,
+    Attacking,
+    ChargingHeavyAttack,
+    Idle
+}
+
 [RequireComponent(typeof(Rigidbody2D))]
 
 [RequireComponent(typeof(PlayerInput))]
@@ -99,20 +118,61 @@ public class PlayerController : MonoBehaviour
         if (blockAction != null) { blockAction.performed -= Block; blockAction.canceled -= Block; }
 
     }
+    public PlayerMoveStates CurrentMoveState { get; private set; } = PlayerMoveStates.CanMove;
 
+    public int moveStates;
+    public void UpdateMoveState()
+    {
+        switch (moveStates)
+        {
+            case 0:
+                CurrentMoveState = PlayerMoveStates.CanMove;
+                break;
+            case 1:
+                CurrentMoveState = PlayerMoveStates.CannotMove;
+                break;
+            case 2:
+                CurrentMoveState = PlayerMoveStates.FullStunned;
+                break;
+        }
+    }
+
+    public PlayerActionStates CurrentActionState { get; private set; } = PlayerActionStates.Idle;
+
+    public int actionStates;
+    public void UpdateActionState()
+    {
+        switch (actionStates)
+        {
+            case 0:
+                CurrentActionState = PlayerActionStates.Idle;
+                break;
+            case 1:
+                CurrentActionState = PlayerActionStates.Attacking;
+                break;
+            case 2:
+                CurrentActionState = PlayerActionStates.Blocking;
+                break;
+            case 3:
+                CurrentActionState = PlayerActionStates.ChargingHeavyAttack;
+                break;
+        }
+    }
     void FixedUpdate()
     {
-        if(!stunned)
+        if (CurrentMoveState == PlayerMoveStates.CanMove)
+        {
             rb.linearVelocity = moveInput * speed;
+        }
+        else if (CurrentMoveState == PlayerMoveStates.CannotMove || CurrentMoveState == PlayerMoveStates.FullStunned)
+        {
+            moveInput = Vector2.zero;
+        }
     }
 
     void Update()
     {
-        if (stunned)
-        {
-            Invoke(nameof(Recover), stunDuration);
-        }
-
+        //Health Check, State Check, 
 
         if (lostHealthCheck > health)
         {
@@ -121,45 +181,55 @@ public class PlayerController : MonoBehaviour
             cameraShake.StartShakeCamera();
             lostHealthCheck--;
         }
-        Vector3 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-        mousePos.z = transform.position.z;
-        Vector2 lookDir = mousePos - transform.position;
-        rb.MoveRotation(Mathf.Atan2(lookDir.y, lookDir.x) * Mathf.Rad2Deg - 90f);
-        totalResources = wood + metal + components; //When adding new resources add them to this
-        interactObject.SetPositionAndRotation(transform.position, transform.rotation);
-        if (playerWeapons[0] != null)
+
+        if (stunned)
         {
-            Transform activeWeapon = playerWeapons[0].transform;
-            activeWeapon.gameObject.SetActive(true);
-            //Debug.Log(activeWeapon.gameObject);
-            if (activeWeapon.CompareTag("MeleeWeapon"))
+            Invoke(nameof(RecoverStun), stunDuration);
+            CurrentMoveState = PlayerMoveStates.CannotMove;
+        }
+        if (CurrentMoveState != PlayerMoveStates.FullStunned)
+        {
+            Vector3 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            mousePos.z = transform.position.z;
+            Vector2 lookDir = mousePos - transform.position;
+            rb.MoveRotation(Mathf.Atan2(lookDir.y, lookDir.x) * Mathf.Rad2Deg - 90f);
+            totalResources = wood + metal + components; //When adding new resources add them to this
+            interactObject.SetPositionAndRotation(transform.position, transform.rotation);
+        }
+            if (playerWeapons[0] != null)
             {
-                //currentMeleeWeapon.gameObject.SetActive(true);
-                currentMeleeWeapon = activeWeapon.GetComponent<MeleeWeapons>();
-                currentRangedWeapon = null;
-
-                if(currentMeleeWeapon != null && currentMeleeWeapon.heavyAttack && Input.GetMouseButtonUp(0))
+                Transform activeWeapon = playerWeapons[0].transform;
+                activeWeapon.gameObject.SetActive(true);
+                //Debug.Log(activeWeapon.gameObject);
+                if (activeWeapon.CompareTag("MeleeWeapon"))
                 {
-                    currentMeleeWeapon.StartAttack();
-                } 
-            }
-            else if (activeWeapon.CompareTag("RangedWeapon"))
-            {
-                //currentRangedWeapon.gameObject.SetActive(true);
-                currentRangedWeapon = activeWeapon.GetComponent<RangedWeapons>();
-                currentMeleeWeapon = null;
+                    currentMeleeWeapon = activeWeapon.GetComponent<MeleeWeapons>();
+                    currentRangedWeapon = null;
 
-                if (currentRangedWeapon != null && currentRangedWeapon.holdToAttack && attacking)
+                    if (currentMeleeWeapon != null && currentMeleeWeapon.heavyAttack && Input.GetMouseButtonUp(0))
+                    {
+                        currentMeleeWeapon.StartAttack();
+                    }
+                    return;
+                }
+                else if (activeWeapon.CompareTag("RangedWeapon"))
                 {
-                    currentRangedWeapon.Fire();
+                    currentRangedWeapon = activeWeapon.GetComponent<RangedWeapons>();
+                    currentMeleeWeapon = null;
+
+                    if (currentRangedWeapon != null && currentRangedWeapon.holdToAttack && attacking)
+                    {
+                        currentRangedWeapon.Fire();
+                    }
+                    return;
                 }
             }
-        }
-        else
-        {
-            currentMeleeWeapon = null;
-            currentRangedWeapon = null;
-        }
+            else
+            {
+                currentMeleeWeapon = null;
+                currentRangedWeapon = null;
+            }
+        
         /*
         if (firstBoss.bossStart)
             {
@@ -251,30 +321,38 @@ public class PlayerController : MonoBehaviour
 
     private void Attack(InputAction.CallbackContext context)
     {
-        if (currentRangedWeapon)
+        if (CurrentActionState != PlayerActionStates.Attacking || CurrentActionState != PlayerActionStates.Blocking)
         {
-            if (currentRangedWeapon.holdToAttack)
-                attacking = context.ReadValueAsButton();
-            else if (context.performed)
-                currentRangedWeapon.Fire();
-        }
-        else if (currentMeleeWeapon && currentMeleeWeapon.canAttack)
-        {
-            context.action.ApplyParameterOverride("hold:duration", currentMeleeWeapon.heavyAttkCharge);
-            
-            if (context.performed)
+            if (currentRangedWeapon)
             {
-                currentMeleeWeapon.heavyAttack = true;
+                if (currentRangedWeapon.holdToAttack)
+                    attacking = context.ReadValueAsButton();
+                else if (context.performed)
+                    currentRangedWeapon.Fire();
             }
-            else if (context.canceled)
+            else if (currentMeleeWeapon && currentMeleeWeapon.canAttack)
             {
-                currentMeleeWeapon.StartAttack();
+                context.action.ApplyParameterOverride("hold:duration", currentMeleeWeapon.heavyAttkCharge);
+
+                if (context.performed)
+                {
+                    currentMeleeWeapon.heavyAttack = true;
+                }
+                else if (context.canceled)
+                {
+                    currentMeleeWeapon.StartAttack();
+                }
+
             }
-            
+            CurrentActionState = PlayerActionStates.Attacking;
         }
     }
 
-    private void Recover()
+    private void RecoverStun()
+    {
+        CurrentMoveState = PlayerMoveStates.CanMove;
+    }
+    private void RecoverAttack()
     {
         stunned = false;
     }
