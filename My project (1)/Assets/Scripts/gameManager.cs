@@ -28,6 +28,7 @@ public class GameManager : MonoBehaviour
     public bool menuOpen = false;
     public bool paused = false;
     public bool gameOver = false;
+    public bool menuGameOver = false;
 
     public int enemyCount = 0;
     public int startEnemyCount = 0;
@@ -112,7 +113,12 @@ public class GameManager : MonoBehaviour
 
         if (gameOver)
         {
-            gameOverText.text = "GAME OVER";
+            if (!menuGameOver)
+            {
+                gameOverText.text = "GAME OVER";
+                OpenMenu(1);
+                menuGameOver = true;
+            }
         }
         else
             gameOverText.text = " ";
@@ -131,7 +137,7 @@ public class GameManager : MonoBehaviour
         if (!gameOver)
         {
             paused = !paused;
-
+            OpenMenu(0);
 
             if (paused)
             {
