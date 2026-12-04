@@ -78,9 +78,9 @@ public class RangedWeapons : MonoBehaviour
         }
         player.GetComponent<PlayerController>().playerWeapons[0] = gameObject;
         player.GetComponent<PlayerController>().filledWeaponSlots++;
-        transform.SetParent(player.weaponSlot);        
-        gameObject.GetComponent<Rigidbody2D>().SetRotation(player.weaponSlot.localRotation.z + 90f);
+        transform.SetParent(player.weaponSlot);
 
+        transform.rotation = player.weaponSlot.rotation;
         transform.position = player.weaponSlot.position;
         canFire = true;
 

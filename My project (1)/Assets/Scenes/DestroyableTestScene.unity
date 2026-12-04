@@ -271,6 +271,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Assault Rifle
       objectReference: {fileID: 0}
+    - target: {fileID: 5899764387779398973, guid: afbabc1cb2d8ce448b572a8c5ff6d010, type: 3}
+      propertyPath: m_Direction
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7383248918168877096, guid: afbabc1cb2d8ce448b572a8c5ff6d010, type: 3}
       propertyPath: m_LocalPosition.x
       value: -11.625064
@@ -1016,7 +1020,7 @@ Rigidbody2D:
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
-  m_Mass: 0.0001
+  m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_GravityScale: 0
@@ -4895,6 +4899,8 @@ MonoBehaviour:
   components: 0
   totalResources: 0
   maxResources: 20
+  moveStates: 0
+  actionStates: 0
 --- !u!58 &404552648
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -23778,6 +23784,7 @@ MonoBehaviour:
   menuOpen: 0
   paused: 0
   gameOver: 0
+  menuGameOver: 0
   enemyCount: 0
   startEnemyCount: 0
   enemiesKilled: 0

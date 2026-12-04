@@ -351,6 +351,7 @@ public class PlayerController : MonoBehaviour
     private void RecoverStun()
     {
         CurrentMoveState = PlayerMoveStates.CanMove;
+        stunned = false;
     }
     private void RecoverAttack()
     {

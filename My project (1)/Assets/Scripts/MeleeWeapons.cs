@@ -72,7 +72,7 @@ public class MeleeWeapons : MonoBehaviour
         player.GetComponent<PlayerController>().playerWeapons[0] = gameObject;
         player.GetComponent<PlayerController>().filledWeaponSlots++;
 
-        player.weaponSlot.rotation = new Quaternion(0, 0, 0, 0);
+        //gameObject.GetComponent<Rigidbody2D>().rotation = 0;
         transform.SetPositionAndRotation(player.weaponSlot.position, player.weaponSlot.rotation);
         transform.SetParent(player.weaponSlot);
         canAttack = true;
