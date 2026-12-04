@@ -4,12 +4,14 @@ using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEngine.Audio;
 public class SettingsMenu : MonoBehaviour
 {
 
+    
     public Dropdown resolutionDropdown;
     Resolution[] resolutions;
-    
+    public AudioMixer masterVolume;
    
 
     void Start()
@@ -37,10 +39,6 @@ public class SettingsMenu : MonoBehaviour
         resolutionDropdown.RefreshShownValue();
     }
 
-    private object List<T>(Resolution[] resolutions)
-    {
-        throw new NotImplementedException();
-    }
 
     // Update is called once per frame
     void Update()
@@ -63,4 +61,10 @@ public class SettingsMenu : MonoBehaviour
         Resolution resolution = resolutions[resolutionIndex];
         Screen.SetResolution(resolution.width, resolution.height, Screen.fullScreen);
     }
+
+    public void SetVolume (float volume)
+    {
+        masterVolume.SetFloat("MasterVolume", volume);
+    }
+
 }
