@@ -36,6 +36,8 @@ public class ShopTemplate : MonoBehaviour
     public class TabItems
     {
         public GameObject item;
+        public string playerStat;
+        public int statIncrease;
         public int woodCost;
         public int metalCost;
         public int componentCost;
