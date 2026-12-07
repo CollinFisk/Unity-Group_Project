@@ -9,6 +9,7 @@ public class GameManager : MonoBehaviour
 
     [Header("UI Menus")]
     [SerializeField] private GameObject[] menus;
+    [SerializeField] private GameObject currentMenu;
 
 
     [Header("TextBoxes")]
@@ -146,6 +147,10 @@ public class GameManager : MonoBehaviour
             else
             {
                 Time.timeScale = 1;
+                for (var i = 0; i < menus.Length; i++)
+                {
+                    menus[i].SetActive(false);
+                }
             }
         }
     }
@@ -170,9 +175,20 @@ public class GameManager : MonoBehaviour
 
     public void OpenMenu(int menuOpening)
     {
-        menuOpen = !menuOpen;
+        //menuOpen = !menuOpen;
+        if(currentMenu != null)
+        {
+            currentMenu.SetActive(false);
+        }
 
-        menus[menuOpening].SetActive(menuOpen);
+        currentMenu = menus[menuOpening];
+
+        currentMenu.SetActive(true);
+    }
+
+    public void CloseMenu(int menuClosing)
+    {
+        
     }
 
     public void Quit()
