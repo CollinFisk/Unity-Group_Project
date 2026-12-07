@@ -575,7 +575,7 @@ MonoBehaviour:
   attacking: 0
   maxDmg: 20
   minDmg: 10
-  knockbackForce: 5000
+  knockbackForce: 10000
   SwingSpeed: 0.5
   SwingCooldown: 2
   attackLingeringTime: 0.05

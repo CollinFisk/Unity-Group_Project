@@ -39,6 +39,7 @@ public class EnemyNav : MonoBehaviour
 
     [Space]
     [Header("Patrol Bounds")]
+    public Collider2D PatrolBounds;
     [SerializeField] private float PatrolRadiusLowX;
     [SerializeField] private float PatrolRadiusLowY;
     [SerializeField] private float PatrolRadiusHighX;
@@ -63,7 +64,7 @@ public class EnemyNav : MonoBehaviour
         destination = transform.position;
         DetectionRadiusCollider = GetComponent<CircleCollider2D>();
         navPath = new NavMeshPath();
-        baseSpeed = speed;  
+        baseSpeed = speed;
     }
     #endregion
 
@@ -121,7 +122,7 @@ public class EnemyNav : MonoBehaviour
         else if (isFollowingNpc)
         {
             patrolling = false;
-            if(seenNpc = null)
+            if (seenNpc = null)
             {
                 MovingToDestination = true;
             }
@@ -130,7 +131,7 @@ public class EnemyNav : MonoBehaviour
                 destination = seenNpc.position;
             }
         }
-        else if(!isFollowing && !isFollowingNpc && !patrolling)
+        else if (!isFollowing && !isFollowingNpc && !patrolling)
         {
             StartPatrol();
         }
@@ -139,7 +140,7 @@ public class EnemyNav : MonoBehaviour
         {
             if (distanceFromStop <= stoppingDistance && choosingPoint)
             {
-                PickPatrolDestination();
+                destination = PickPatrolDestination();
             }
         }
 
@@ -180,11 +181,11 @@ public class EnemyNav : MonoBehaviour
             {
                 CancelStartPatrol();
             }
-            if(seenNpc = null)
+            if (seenNpc = null)
             {
                 MovingToDestination = true;
             }
-            if(seenNpc)
+            if (seenNpc)
             {
                 destination = seenNpc.position;
                 RotateTowardsDestination();
@@ -240,9 +241,9 @@ public class EnemyNav : MonoBehaviour
             StartPatrol();
             MovingToDestination = false;
         }
-    }  
-    #endregion  
-    
+    }
+    #endregion
+
     #region AvoidanceVector, Triggers, and Patrol
 
     private Vector2 GetAvoidanceVector()
@@ -324,8 +325,9 @@ public class EnemyNav : MonoBehaviour
         choosingPoint = true;
         Invoke(nameof(Patrol), PatrolWaitTime);
     }
-    private void PickPatrolDestination()
+    private Vector2 PickPatrolDestination()
     {
+        /*
         int maxAttempts = 20;
         int attempts = 0;
         bool validPointFound = false;
@@ -351,6 +353,13 @@ public class EnemyNav : MonoBehaviour
             destination = proposedDestination;
             choosingPoint = false;
         }
+        */
+        Bounds bounds = PatrolBounds.bounds;
+        return new Vector2
+        (
+        Random.Range(bounds.min.x, bounds.max.x),
+        Random.Range(bounds.min.y, bounds.max.y)
+        );
     }
     private void Patrol()
     {
