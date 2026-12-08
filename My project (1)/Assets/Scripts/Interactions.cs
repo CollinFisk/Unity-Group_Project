@@ -42,7 +42,7 @@ public class Interactions : MonoBehaviour
         {
             player.pickupObj = other.gameObject;
 
-            if (player.playerStats.health < player.playerStats.maxHealth)
+            if (player.health < player.maxHealth)
             {
                 canInteract = true;
             }

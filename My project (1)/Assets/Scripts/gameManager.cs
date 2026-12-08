@@ -73,7 +73,7 @@ public class GameManager : MonoBehaviour
         if (!gameOver)
         {
             
-            healthBar.value = player.playerStats.health;
+            healthBar.value = player.health;
 
             if (player.currentMeleeWeapon)
             {
@@ -124,7 +124,7 @@ public class GameManager : MonoBehaviour
         else
             gameOverText.text = " ";
 
-        if (player.playerStats.health <= 0)
+        if (player.health <= 0)
         {
             gameOver = true;
             Time.timeScale = 0;

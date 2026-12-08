@@ -29,10 +29,12 @@ public enum PlayerActionStates
 [RequireComponent(typeof(PlayerInput))]
 public class PlayerController : MonoBehaviour
 {
-    /*[Header("Player Settings")]
+    [Header("Player Settings")]
     public int health = 5;
     public int maxHealth = 5;
-    public float speed = 5f;//*/
+    public float speed = 5f;
+    public int maxWeapons = 2;
+
 
     [Header("Meta")]
     public int lostHealthCheck;
@@ -72,18 +74,7 @@ public class PlayerController : MonoBehaviour
     public int metal;
     public int components;
     public int totalResources;
-
-    [Serializable]
-    public class UpgradableStats
-    {
-        public int health = 5;
-        public int maxHealth = 5;
-        public float speed = 5f;
-        public int maxWeapons;
-        public int maxResources;
-        
-    }
-    public UpgradableStats playerStats;
+    public int maxResources;
 
     void Start()
     {
@@ -94,8 +85,13 @@ public class PlayerController : MonoBehaviour
         interactions = interactObject.GetComponent<Interactions>();
         rb = GetComponent<Rigidbody2D>();
         inputComponent = GetComponent<PlayerInput>();
-        lostHealthCheck = playerStats.maxHealth;
-        playerWeapons.Capacity = playerStats.maxWeapons;
+        lostHealthCheck = maxHealth;
+
+        for (int i = 0; i < maxWeapons; i++) 
+        {
+            playerWeapons.Add(null);
+        }
+        
     }
 
     private void OnEnable()
@@ -176,7 +172,7 @@ public class PlayerController : MonoBehaviour
     {
         if (CurrentMoveState == PlayerMoveStates.CanMove)
         {
-            rb.linearVelocity = moveInput * playerStats.speed;
+            rb.linearVelocity = moveInput * speed;
         }
         else if (CurrentMoveState == PlayerMoveStates.CannotMove || CurrentMoveState == PlayerMoveStates.FullStunned)
         {
@@ -188,7 +184,7 @@ public class PlayerController : MonoBehaviour
     {
         //Health Check, State Check, 
 
-        if (lostHealthCheck > playerStats.health)
+        if (lostHealthCheck > health)
         {
             cameraShake.intensity = 3;
             cameraShake.shakeTimer = 0.25f;
@@ -259,7 +255,7 @@ public class PlayerController : MonoBehaviour
         {
             GameObject temp = playerWeapons[0];
             playerWeapons[0] = null;
-            for (var i = 1; i < playerWeapons.Capacity; i++)
+            for (var i = 1; i < playerWeapons.Count; i++)
             {
                 if (playerWeapons[i] != null)
                 {
@@ -291,7 +287,7 @@ public class PlayerController : MonoBehaviour
             else if (pickupObj.CompareTag("Health"))
             {
                 Destroy(pickupObj);
-                playerStats.health = playerStats.maxHealth;
+                health = maxHealth;
             }
             else if (pickupObj.CompareTag("Shop"))
             {
@@ -396,23 +392,23 @@ public class PlayerController : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("EnemyAttackZone"))
         {
-            playerStats.health--;
+            health--;
         }
         if (collision.gameObject.CompareTag("Projectile"))
         {
-            playerStats.health--;
+            health--;
         }
-        if (collision.gameObject.CompareTag("Health") && playerStats.health < playerStats.maxHealth)
+        if (collision.gameObject.CompareTag("Health") && health < maxHealth)
         {
-            playerStats.health = playerStats.maxHealth;
+            health = maxHealth;
             Destroy(collision.gameObject);
         }
         if (currentRangedWeapon && collision.gameObject.CompareTag("Ammo") && currentRangedWeapon.ammo < currentRangedWeapon.maxAmmo)
         {
-            playerStats.health = playerStats.maxHealth;
+            health = maxHealth;
             Destroy(collision.gameObject);
         }
-        if (collision.gameObject.CompareTag("Resource") && totalResources <playerStats.maxResources)
+        if (collision.gameObject.CompareTag("Resource") && totalResources <maxResources)
         {
             if(collision.gameObject.GetComponent<ResourceScript>().givesWood)
             {

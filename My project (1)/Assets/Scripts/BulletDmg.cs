@@ -17,7 +17,7 @@ public class BulletDmg : MonoBehaviour
         }
         if (other.gameObject.CompareTag("Player"))
         {
-            other.gameObject.GetComponent<PlayerController>().playerStats.health -= bulletDmg;
+            other.gameObject.GetComponent<PlayerController>().health -= bulletDmg;
         }
         if (other.gameObject.CompareTag("Destroyable"))
         {

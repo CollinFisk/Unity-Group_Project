@@ -60,9 +60,9 @@ public class MeleeWeapons : MonoBehaviour
         transform.gameObject.SetActive(true);
         if (player.GetComponent<PlayerController>().playerWeapons[0] != null)
         {
-            for (var i = player.GetComponent<PlayerController>().playerWeapons.Capacity; i > 0; i--)
+            for (var i = player.GetComponent<PlayerController>().playerWeapons.Count; i > 0; i--)
             {
-                if (player.GetComponent<PlayerController>().playerWeapons[i-1] != null && i < player.GetComponent<PlayerController>().playerWeapons.Capacity)
+                if (player.GetComponent<PlayerController>().playerWeapons[i-1] != null && i < player.GetComponent<PlayerController>().playerWeapons.Count)
                 {
                     player.GetComponent<PlayerController>().playerWeapons[i] = player.GetComponent<PlayerController>().playerWeapons[i - 1];
                     player.GetComponent<PlayerController>().playerWeapons[i - 1] = null;
@@ -84,9 +84,12 @@ public class MeleeWeapons : MonoBehaviour
     public void Unequip()
     {
         //player.currentMeleeWeapon = null;
+        Debug.Log(player.GetComponent<PlayerController>().playerWeapons.Count);
         player.GetComponent<PlayerController>().playerWeapons[0] = null;
-        for (var i = 1; i < player.GetComponent<PlayerController>().playerWeapons.Capacity; i++)
+        for (var i = 1; i < player.GetComponent<PlayerController>().playerWeapons.Count; i++)
         {
+            
+            //Debug.Log(i);
             if (player.GetComponent<PlayerController>().playerWeapons[i] != null)
             {
                 player.GetComponent<PlayerController>().playerWeapons[i - 1] = player.GetComponent<PlayerController>().playerWeapons[i];

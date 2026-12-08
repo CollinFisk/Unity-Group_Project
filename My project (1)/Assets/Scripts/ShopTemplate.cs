@@ -1,6 +1,7 @@
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
+using System.Reflection;
 using Unity.Mathematics;
 using System.Collections;
 using System;
@@ -84,8 +85,11 @@ public class ShopTemplate : MonoBehaviour
             foreach (var item in tab.items)
             {
                 GameObject p = Instantiate(itemWindow, tab.tab.transform);
-                p.GetComponentInChildren<TextMeshProUGUI>().text = item.item.name;
-                p.GetComponent<Button>().onClick.AddListener(() => ShowInfo(System.Array.IndexOf(tab.items, item)) );
+                if(item.item != null)
+                    p.GetComponentInChildren<TextMeshProUGUI>().text = item.item.name;
+                else
+                    p.GetComponentInChildren<TextMeshProUGUI>().text = item.playerStat;
+                p.GetComponent<Button>().onClick.AddListener(() => ShowInfo(System.Array.IndexOf(tab.items, item)));
             }//*/
         }
 
@@ -157,11 +161,13 @@ public class ShopTemplate : MonoBehaviour
                         shopUI.GetComponentInChildren<Transform>().GetChild(4).GetChild(2).GetChild(0).GetChild(2).GetComponentInChildren<TextMeshProUGUI>().text = "Damage: " + element.items[product].item.GetComponent<MeleeWeapons>().minDmg + "-" + element.items[product].item.GetComponent<MeleeWeapons>().maxDmg + "\nSwing Speed: " + element.items[product].item.GetComponent<MeleeWeapons>().SwingSpeed + " seconds\nSwing Cooldown: " + element.items[product].item.GetComponent<MeleeWeapons>().SwingCooldown;
                     }
                     infoActive = true;
-                    return;
                 }
                 else if (element.items[product].item == null || !itemOpen)
                 {
-                    
+                    itemOpen = element.items[product].item;
+                    itemIndex = product;
+                    costText.text = "Wood: " + player.wood + "/" + element.items[product].woodCost + "\nMetal: " + player.metal + "/" + element.items[product].metalCost + "\nComponents: " + player.components + "/" + element.items[product].componentCost;
+                    shopUI.GetComponentInChildren<Transform>().GetChild(4).GetComponentInChildren<TextMeshProUGUI>().text = element.items[product].item.name;
                 }
                 else
                 {
@@ -183,8 +189,35 @@ public class ShopTemplate : MonoBehaviour
             {
                 if (element.items[itemIndex].woodCost < player.wood && element.items[itemIndex].metalCost < player.metal && element.items[itemIndex].componentCost < player.components)
                 {
-                    GameObject g = Instantiate(itemOpen, itemSpawn.GetComponent<Transform>().position, itemSpawn.GetComponent<Transform>().rotation);
-                    g.name = itemOpen.name;
+                    if (element.items[itemIndex].item != null)
+                    {
+                        GameObject g = Instantiate(itemOpen, itemSpawn.GetComponent<Transform>().position, itemSpawn.GetComponent<Transform>().rotation);
+                        g.name = itemOpen.name;
+                    }
+                    else
+                    {
+                        if(nameof(player.maxHealth) == element.items[itemIndex].playerStat)
+                        {
+                            player.maxHealth += element.items[itemIndex].statIncrease;
+                        }
+                        else if (nameof(player.speed) == element.items[itemIndex].playerStat)
+                        {
+                            player.speed += element.items[itemIndex].statIncrease;
+                        }
+                        else if (nameof(player.maxWeapons) == element.items[itemIndex].playerStat)
+                        {
+                            player.maxWeapons += element.items[itemIndex].statIncrease;
+                            for(int i = 0; i < element.items[itemIndex].statIncrease; i++)
+                            {
+                                player.playerWeapons.Add(null);
+                            }
+                            
+                        }
+                        else if (nameof(player.maxResources) == element.items[itemIndex].playerStat)
+                        {
+                            player.maxResources += element.items[itemIndex].statIncrease;
+                        }
+                    }
 
                     player.wood -= element.items[itemIndex].woodCost;
                     player.metal -= element.items[itemIndex].metalCost;
