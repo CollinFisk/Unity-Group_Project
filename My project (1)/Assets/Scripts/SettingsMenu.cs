@@ -4,9 +4,10 @@ using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEngine.Audio;
 public class SettingsMenu : MonoBehaviour
 {
-
+    public AudioMixer audioMixer;
     public Dropdown resolutionDropdown;
     Resolution[] resolutions;
     
@@ -62,5 +63,9 @@ public class SettingsMenu : MonoBehaviour
     {
         Resolution resolution = resolutions[resolutionIndex];
         Screen.SetResolution(resolution.width, resolution.height, Screen.fullScreen);
+    }
+    public void SetVolume (float volume)
+    {
+        audioMixer.SetFloat("MasterAudio", volume);
     }
 }
