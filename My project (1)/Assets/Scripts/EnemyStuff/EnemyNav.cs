@@ -18,8 +18,8 @@ public class EnemyNav : MonoBehaviour
     [SerializeField] private bool MovingToDestination;
     [SerializeField] private float stoppingDistance;
     [SerializeField] private float distanceFromStop;
+    public Collider2D PatrolBounds;
 
-    [SerializeField] private bool choosingPoint = false;
     Vector3 steeringTarget;
     Vector2 pathDir;
     Vector2 avoidDir;
@@ -36,14 +36,6 @@ public class EnemyNav : MonoBehaviour
     [SerializeField] private float PatrolWaitTime;
     [SerializeField] private float detectionRadius;
     [SerializeField] private float runAwayDistance;
-
-    [Space]
-    [Header("Patrol Bounds")]
-    public Collider2D PatrolBounds;
-    [SerializeField] private float PatrolRadiusLowX;
-    [SerializeField] private float PatrolRadiusLowY;
-    [SerializeField] private float PatrolRadiusHighX;
-    [SerializeField] private float PatrolRadiusHighY;
 
     [Space]
     [Header("Enemy Avoidance")]
@@ -138,7 +130,7 @@ public class EnemyNav : MonoBehaviour
 
         if (patrolling && !MovingToDestination)
         {
-            if (distanceFromStop <= stoppingDistance && choosingPoint)
+            if (distanceFromStop <= stoppingDistance)
             {
                 destination = PickPatrolDestination();
             }
@@ -162,10 +154,7 @@ public class EnemyNav : MonoBehaviour
         //Movement and Rotation
         if (isFollowing)
         {
-            if (IsInvoking(nameof(StartPatrol)))
-            {
-                CancelStartPatrol();
-            }
+            if (IsInvoking(nameof(StartPatrol))) { CancelStartPatrol(); }
             RotateTowardsDestination();
             MoveToDestination();
         }
@@ -201,9 +190,10 @@ public class EnemyNav : MonoBehaviour
     }
     private void MoveToDestination()
     {
-        if (distanceFromStop > stoppingDistance)
+        if (distanceFromStop > stoppingDistance && distanceFromStop > runAwayDistance)
         {
             rigidbody.linearVelocity = speed * transform.up;
+            return;
         }
         else if (distanceFromStop <= stoppingDistance && distanceFromStop > runAwayDistance)
         {
@@ -322,38 +312,10 @@ public class EnemyNav : MonoBehaviour
     public void StartPatrol()
     {
         patrolling = true;
-        choosingPoint = true;
         Invoke(nameof(Patrol), PatrolWaitTime);
     }
     private Vector2 PickPatrolDestination()
     {
-        /*
-        int maxAttempts = 20;
-        int attempts = 0;
-        bool validPointFound = false;
-        Vector3 proposedDestination = Vector3.zero;
-
-        while (!validPointFound && attempts < maxAttempts)
-        {
-            attempts++;
-            proposedDestination.x = Random.Range(PatrolRadiusLowX, PatrolRadiusHighX);
-            proposedDestination.y = Random.Range(PatrolRadiusLowY, PatrolRadiusHighY);
-            proposedDestination.z = 0;
-
-            float checkRadius = 0.5f;
-            Collider2D hitTile = Physics2D.OverlapCircle(proposedDestination, checkRadius, wallLayer);
-
-            if (hitTile == null)
-            {
-                validPointFound = true;
-            }
-        }
-        if (validPointFound)
-        {
-            destination = proposedDestination;
-            choosingPoint = false;
-        }
-        */
         Bounds bounds = PatrolBounds.bounds;
         return new Vector2
         (
@@ -363,19 +325,10 @@ public class EnemyNav : MonoBehaviour
     }
     private void Patrol()
     {
-        if (!choosingPoint)
-        {
             MovingToDestination = true;
-        }
-        else
-        {
-            choosingPoint = true;
-            Invoke(nameof(Patrol), 0.1f);
-        }
     }
     public void CancelStartPatrol()
     {
-        choosingPoint = false;
         CancelInvoke(nameof(Patrol));
     }
     #endregion
