@@ -1,4 +1,6 @@
 using NUnit.Framework.Constraints;
+using System;
+using System.Collections.Generic;
 using System.Linq;
 using Unity.Cinemachine;
 using UnityEngine;
@@ -27,10 +29,10 @@ public enum PlayerActionStates
 [RequireComponent(typeof(PlayerInput))]
 public class PlayerController : MonoBehaviour
 {
-    [Header("Player Settings")]
+    /*[Header("Player Settings")]
     public int health = 5;
     public int maxHealth = 5;
-    [SerializeField] private float speed = 5f;
+    public float speed = 5f;//*/
 
     [Header("Meta")]
     public int lostHealthCheck;
@@ -43,7 +45,7 @@ public class PlayerController : MonoBehaviour
     [Header("References")]
     public MeleeWeapons currentMeleeWeapon;
     public RangedWeapons currentRangedWeapon;
-    public GameObject[] playerWeapons;
+    public List<GameObject> playerWeapons;
     public Interactions interactions;
     public Transform weaponSlot;
     public Transform interactObject;
@@ -70,7 +72,18 @@ public class PlayerController : MonoBehaviour
     public int metal;
     public int components;
     public int totalResources;
-    public int maxResources;
+
+    [Serializable]
+    public class UpgradableStats
+    {
+        public int health = 5;
+        public int maxHealth = 5;
+        public float speed = 5f;
+        public int maxWeapons;
+        public int maxResources;
+        
+    }
+    public UpgradableStats playerStats;
 
     void Start()
     {
@@ -81,7 +94,8 @@ public class PlayerController : MonoBehaviour
         interactions = interactObject.GetComponent<Interactions>();
         rb = GetComponent<Rigidbody2D>();
         inputComponent = GetComponent<PlayerInput>();
-        lostHealthCheck = maxHealth; 
+        lostHealthCheck = playerStats.maxHealth;
+        playerWeapons.Capacity = playerStats.maxWeapons;
     }
 
     private void OnEnable()
@@ -162,7 +176,7 @@ public class PlayerController : MonoBehaviour
     {
         if (CurrentMoveState == PlayerMoveStates.CanMove)
         {
-            rb.linearVelocity = moveInput * speed;
+            rb.linearVelocity = moveInput * playerStats.speed;
         }
         else if (CurrentMoveState == PlayerMoveStates.CannotMove || CurrentMoveState == PlayerMoveStates.FullStunned)
         {
@@ -174,7 +188,7 @@ public class PlayerController : MonoBehaviour
     {
         //Health Check, State Check, 
 
-        if (lostHealthCheck > health)
+        if (lostHealthCheck > playerStats.health)
         {
             cameraShake.intensity = 3;
             cameraShake.shakeTimer = 0.25f;
@@ -245,7 +259,7 @@ public class PlayerController : MonoBehaviour
         {
             GameObject temp = playerWeapons[0];
             playerWeapons[0] = null;
-            for (var i = 1; i < playerWeapons.Length; i++)
+            for (var i = 1; i < playerWeapons.Capacity; i++)
             {
                 if (playerWeapons[i] != null)
                 {
@@ -277,7 +291,7 @@ public class PlayerController : MonoBehaviour
             else if (pickupObj.CompareTag("Health"))
             {
                 Destroy(pickupObj);
-                health = maxHealth;
+                playerStats.health = playerStats.maxHealth;
             }
             else if (pickupObj.CompareTag("Shop"))
             {
@@ -382,23 +396,23 @@ public class PlayerController : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("EnemyAttackZone"))
         {
-            health--;
+            playerStats.health--;
         }
         if (collision.gameObject.CompareTag("Projectile"))
         {
-            health--;
+            playerStats.health--;
         }
-        if (collision.gameObject.CompareTag("Health") && health < maxHealth)
+        if (collision.gameObject.CompareTag("Health") && playerStats.health < playerStats.maxHealth)
         {
-            health = maxHealth;
+            playerStats.health = playerStats.maxHealth;
             Destroy(collision.gameObject);
         }
         if (currentRangedWeapon && collision.gameObject.CompareTag("Ammo") && currentRangedWeapon.ammo < currentRangedWeapon.maxAmmo)
         {
-            health = maxHealth;
+            playerStats.health = playerStats.maxHealth;
             Destroy(collision.gameObject);
         }
-        if (collision.gameObject.CompareTag("Resource") && totalResources < maxResources)
+        if (collision.gameObject.CompareTag("Resource") && totalResources <playerStats.maxResources)
         {
             if(collision.gameObject.GetComponent<ResourceScript>().givesWood)
             {

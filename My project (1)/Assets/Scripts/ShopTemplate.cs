@@ -138,7 +138,7 @@ public class ShopTemplate : MonoBehaviour
         {
             if (element.tab == openTab)
             {
-                if (element.items[product].item != itemOpen || !itemOpen)
+                if (element.items[product].item != itemOpen || !itemOpen && element.items[product].item != null)
                 {
                     itemOpen = element.items[product].item;
                     itemIndex = product;
@@ -157,6 +157,11 @@ public class ShopTemplate : MonoBehaviour
                         shopUI.GetComponentInChildren<Transform>().GetChild(4).GetChild(2).GetChild(0).GetChild(2).GetComponentInChildren<TextMeshProUGUI>().text = "Damage: " + element.items[product].item.GetComponent<MeleeWeapons>().minDmg + "-" + element.items[product].item.GetComponent<MeleeWeapons>().maxDmg + "\nSwing Speed: " + element.items[product].item.GetComponent<MeleeWeapons>().SwingSpeed + " seconds\nSwing Cooldown: " + element.items[product].item.GetComponent<MeleeWeapons>().SwingCooldown;
                     }
                     infoActive = true;
+                    return;
+                }
+                else if (element.items[product].item == null || !itemOpen)
+                {
+                    
                 }
                 else
                 {

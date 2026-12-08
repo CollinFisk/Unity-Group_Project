@@ -12,7 +12,7 @@ public class enemyMeleeWeaponAttackPoint : MonoBehaviour
 
         if (other.gameObject.CompareTag("Player"))
         {
-            other.gameObject.GetComponent<PlayerController>().health -= Random.Range(weapon.minDmg, weapon.maxDmg);
+            other.gameObject.GetComponent<PlayerController>().playerStats.health -= Random.Range(weapon.minDmg, weapon.maxDmg);
             other.gameObject.GetComponent<PlayerController>().stunned = true;
             other.gameObject.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
             other.gameObject.GetComponent<Rigidbody2D>().AddForce(transform.up * weapon.knockbackForce);

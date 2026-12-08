@@ -60,9 +60,9 @@ public class MeleeWeapons : MonoBehaviour
         transform.gameObject.SetActive(true);
         if (player.GetComponent<PlayerController>().playerWeapons[0] != null)
         {
-            for (var i = player.GetComponent<PlayerController>().playerWeapons.Length; i > 0; i--)
+            for (var i = player.GetComponent<PlayerController>().playerWeapons.Capacity; i > 0; i--)
             {
-                if (player.GetComponent<PlayerController>().playerWeapons[i-1] != null && i < player.GetComponent<PlayerController>().playerWeapons.Length)
+                if (player.GetComponent<PlayerController>().playerWeapons[i-1] != null && i < player.GetComponent<PlayerController>().playerWeapons.Capacity)
                 {
                     player.GetComponent<PlayerController>().playerWeapons[i] = player.GetComponent<PlayerController>().playerWeapons[i - 1];
                     player.GetComponent<PlayerController>().playerWeapons[i - 1] = null;
@@ -85,7 +85,7 @@ public class MeleeWeapons : MonoBehaviour
     {
         //player.currentMeleeWeapon = null;
         player.GetComponent<PlayerController>().playerWeapons[0] = null;
-        for (var i = 1; i < player.GetComponent<PlayerController>().playerWeapons.Length; i++)
+        for (var i = 1; i < player.GetComponent<PlayerController>().playerWeapons.Capacity; i++)
         {
             if (player.GetComponent<PlayerController>().playerWeapons[i] != null)
             {
