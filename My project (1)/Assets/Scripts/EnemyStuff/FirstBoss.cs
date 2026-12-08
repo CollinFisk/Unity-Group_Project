@@ -131,7 +131,7 @@ public class FirstBoss : MonoBehaviour
         float[] spawnPositions = { -1.4f, 0f, 1.4f };
         Vector3 spawnpos;
         spawnpos.x = transform.position.x + spawnPositions[Random.Range(0, spawnPositions.Length)];
-        spawnpos.y = -3.6f;
+        spawnpos.y = transform.position.y -3.6f;
         spawnpos.z = 0f;
         yield return new WaitForSeconds(attackCooldown);
         Vector3 colliderPos;
@@ -143,7 +143,7 @@ public class FirstBoss : MonoBehaviour
 
         for (int i = 0; i < SpawnedLasersCount; i++)
         {
-            spawnedLasers[i] = GameObject.Instantiate(laser, spawnpos, transform.rotation);
+            spawnedLasers[i] = Instantiate(laser, spawnpos, transform.rotation);
         }
         yield return new WaitForSeconds(TvEnabledTime);
         for (int i = 0; i < SpawnedLasersCount; i++)
@@ -168,7 +168,7 @@ public class FirstBoss : MonoBehaviour
         summoningEnemies = false;
     }
 
-    IEnumerator JunkAttack()
+    IEnumerator JunkAttack() //Works
     {
         summoningEnemies = true;
         float choosePositionX = player.position.x + Random.Range(-2f, 2f);

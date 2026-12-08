@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 6829724140575086561}
   - component: {fileID: 4067289022946228995}
   - component: {fileID: -8409124893623652049}
+  - component: {fileID: 8950141394583255752}
   m_Layer: 0
   m_Name: Laser
   m_TagString: Untagged
@@ -29,7 +30,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1.4, y: -3.6000001, z: 0}
-  m_LocalScale: {x: 0.75, y: 3.9, z: 0}
+  m_LocalScale: {x: 3.1800003, y: 10.1625, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -158,3 +159,17 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &8950141394583255752
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1055046028512931015}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18e39074e52d40146baea69d1cd418c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ColliderDamage
+  bulletDmg: 45
+  bulletKnockback: 0
