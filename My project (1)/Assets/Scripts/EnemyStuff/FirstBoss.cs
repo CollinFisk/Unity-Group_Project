@@ -27,7 +27,6 @@ public class FirstBoss : MonoBehaviour
     [SerializeField] private bool TvAttackEnabled = false;
     [SerializeField] private float TvEnabledTime;
     [SerializeField] private int SpawnedLasersCount;
-    [SerializeField] private GameObject[] Tvs;
     [SerializeField] private GameObject laser;
 
     [Space]
@@ -98,23 +97,24 @@ public class FirstBoss : MonoBehaviour
 
     private void ChooseAttack()
     {
-        int chooseAttack = Random.Range(1, 4);
-
-        if (chooseAttack == 1)
+        int chooseAttack = Random.Range(1, 3);
+        /*
+        if (chooseAttack == 0)
         {
             if (!TvAttackEnabled)
             {
                 StartCoroutine(nameof(TvAttack));
             }
         }
-        if (chooseAttack == 2)
+        */
+        if (chooseAttack == 1)
         {
             if (!summoningEnemies)
             {
                 StartCoroutine(nameof(SummonEnemies));
             }
         }
-        if (chooseAttack == 3)
+        if (chooseAttack == 2)
         {
             if (!TossingJunk)
             {
@@ -124,25 +124,18 @@ public class FirstBoss : MonoBehaviour
     }
 
     #region Attacks
-
+    /*
     IEnumerator TvAttack() //Not Fully Working Yet
     {
         TvAttackEnabled = true;
         GameObject[] spawnedLasers = new GameObject[SpawnedLasersCount];
-
         float[] spawnPositions = { Tvs[1].transform.position.x, Tvs[0].transform.position.x, Tvs[2].transform.position.x };
         Vector3 spawnpos;
         spawnpos.x = spawnPositions[Random.Range(0, spawnPositions.Length)];
         spawnpos.y = transform.position.y -3.6f;
         spawnpos.z = 0f;
-        yield return new WaitForSeconds(attackCooldown);
-        Vector3 colliderPos;
-        colliderPos.x = spawnPositions[Random.Range(0, spawnPositions.Length)];
-        colliderPos.y = 0;
-        colliderPos.z = 0;
-        bossCollider.offset = colliderPos;
-        yield return new WaitForSeconds(moveColliderCooldown);
 
+        yield return new WaitForSeconds(attackCooldown);
         for (int i = 0; i < SpawnedLasersCount; i++)
         {
             spawnedLasers[i] = Instantiate(laser, spawnpos, transform.rotation);
@@ -157,7 +150,7 @@ public class FirstBoss : MonoBehaviour
         }
         TvAttackEnabled = false;
     }
-
+    */
     IEnumerator SummonEnemies() //Works But enemies need to be readjusted
     {
         Vector2 SummonPos;
