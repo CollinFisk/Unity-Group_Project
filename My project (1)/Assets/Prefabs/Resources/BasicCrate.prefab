@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 5625343948037493606}
   - component: {fileID: 6150286397325449136}
   - component: {fileID: 5526742854617560459}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: HealthCanvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -113,7 +113,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8229418542262723440}
   - component: {fileID: 4138628958112380380}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: ObjHealth
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -201,7 +201,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3455371353420420749}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Fill Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -241,8 +241,8 @@ GameObject:
   - component: {fileID: 716763430067203880}
   - component: {fileID: 2112389250750868087}
   - component: {fileID: 8941760798324549783}
-  - component: {fileID: 8928277026498057312}
-  m_Layer: 0
+  - component: {fileID: 2690346159375457711}
+  m_Layer: 6
   m_Name: Crate
   m_TagString: Destroyable
   m_Icon: {fileID: 0}
@@ -425,22 +425,22 @@ MonoBehaviour:
   timeVisible: 1
   objectHealth: 100
   healthbarVisible: 0
---- !u!208 &8928277026498057312
-NavMeshObstacle:
+--- !u!114 &2690346159375457711
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3584598870758233191}
   m_Enabled: 1
-  serializedVersion: 3
-  m_Shape: 1
-  m_Extents: {x: 0.05, y: 0.05, z: 0.1}
-  m_MoveThreshold: 0.1
-  m_Carve: 1
-  m_CarveOnlyStationary: 1
-  m_Center: {x: 0, y: 0, z: 0}
-  m_TimeToStationary: 0.5
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9809bf1345abc5648af68b3a82653f08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NavMeshPlus::NavMeshPlus.Components.NavMeshModifier
+  m_OverrideArea: 1
+  m_Area: 1
+  m_IgnoreFromBuild: 0
+  m_AffectedAgents: ffffffff
 --- !u!1 &3679436850887401865
 GameObject:
   m_ObjectHideFlags: 0
@@ -450,7 +450,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1844510181695569178}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BasicCrate
   m_TagString: Untagged
   m_Icon: {fileID: 4162164826716764455, guid: 0000000000000000d000000000000000, type: 0}
@@ -485,7 +485,7 @@ GameObject:
   - component: {fileID: 7304903932118438515}
   - component: {fileID: 887548116418103153}
   - component: {fileID: 6698225125051446308}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Fill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -560,7 +560,7 @@ GameObject:
   - component: {fileID: 62668391235739971}
   - component: {fileID: 8530799707941557539}
   - component: {fileID: 1464549098593205781}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}

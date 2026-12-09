@@ -281,7 +281,12 @@ public class EnemyNav : MonoBehaviour
             isFollowingNpc = true;
             seenNpc = other.transform;
         }
-        else seenNpc = null;
+        else { seenNpc = null; }
+
+        if (other.gameObject.CompareTag("Room") && PatrolBounds == null)
+        {
+            PatrolBounds = other.gameObject.GetComponent<BoxCollider2D>();
+        }
     }
     private void OnTriggerStay2D(Collider2D other)
     {

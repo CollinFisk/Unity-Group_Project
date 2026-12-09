@@ -403,10 +403,17 @@ public class PlayerController : MonoBehaviour
             health = maxHealth;
             Destroy(collision.gameObject);
         }
-        if (currentRangedWeapon && collision.gameObject.CompareTag("Ammo") && currentRangedWeapon.ammo < currentRangedWeapon.maxAmmo)
+        if (currentRangedWeapon)
         {
-            health = maxHealth;
-            Destroy(collision.gameObject);
+            if (collision.gameObject.GetComponent<ResourceScript>().givesAmmo && currentRangedWeapon && currentRangedWeapon.ammo < currentRangedWeapon.maxAmmo)
+            {
+                currentRangedWeapon.ammo += collision.gameObject.GetComponent<ResourceScript>().dropWorth;
+                if (currentRangedWeapon.ammo > currentRangedWeapon.maxAmmo)
+                {
+                    currentRangedWeapon.ammo = currentRangedWeapon.maxAmmo;
+                }
+                Destroy(collision.gameObject);
+            }
         }
         if (collision.gameObject.CompareTag("Resource") && totalResources <maxResources)
         {
@@ -414,19 +421,16 @@ public class PlayerController : MonoBehaviour
             {
                 wood = +collision.gameObject.GetComponent<ResourceScript>().dropWorth;
                 Destroy(collision.gameObject);
-
-            }
-            if (collision.gameObject.GetComponent<ResourceScript>().givesMetal)
-            {
-                metal += collision.gameObject.GetComponent<ResourceScript>().dropWorth;
-                Destroy(collision.gameObject);
-
             }
             if (collision.gameObject.GetComponent<ResourceScript>().givesComponents)
             {
                 components += collision.gameObject.GetComponent<ResourceScript>().dropWorth;
                 Destroy(collision.gameObject);
-
+            }
+            if (collision.gameObject.GetComponent<ResourceScript>().givesMetal)
+            {
+                metal += collision.gameObject.GetComponent<ResourceScript>().dropWorth;
+                Destroy(collision.gameObject);
             }
         }
 
