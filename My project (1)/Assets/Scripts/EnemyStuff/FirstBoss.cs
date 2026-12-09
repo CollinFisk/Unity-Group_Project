@@ -1,7 +1,9 @@
+using System;
 using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UIElements;
+using Random = UnityEngine.Random;
 
 public class FirstBoss : MonoBehaviour
 {
@@ -128,9 +130,9 @@ public class FirstBoss : MonoBehaviour
         TvAttackEnabled = true;
         GameObject[] spawnedLasers = new GameObject[SpawnedLasersCount];
 
-        float[] spawnPositions = { -1.4f, 0f, 1.4f };
+        float[] spawnPositions = { Tvs[1].transform.position.x, Tvs[0].transform.position.x, Tvs[2].transform.position.x };
         Vector3 spawnpos;
-        spawnpos.x = transform.position.x + spawnPositions[Random.Range(0, spawnPositions.Length)];
+        spawnpos.x = spawnPositions[Random.Range(0, spawnPositions.Length)];
         spawnpos.y = transform.position.y -3.6f;
         spawnpos.z = 0f;
         yield return new WaitForSeconds(attackCooldown);
@@ -145,12 +147,12 @@ public class FirstBoss : MonoBehaviour
         {
             spawnedLasers[i] = Instantiate(laser, spawnpos, transform.rotation);
         }
-        yield return new WaitForSeconds(TvEnabledTime);
+
         for (int i = 0; i < SpawnedLasersCount; i++)
         {
             if (spawnedLasers[i] != null)
             {
-                Destroy(spawnedLasers[i]);
+                Destroy(spawnedLasers[i], TvEnabledTime);
             }
         }
         TvAttackEnabled = false;
