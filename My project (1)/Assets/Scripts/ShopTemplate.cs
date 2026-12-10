@@ -187,7 +187,7 @@ public class ShopTemplate : MonoBehaviour
         {
             if (element.tab == openTab)
             {
-                if (element.items[itemIndex].woodCost < player.wood && element.items[itemIndex].metalCost < player.metal && element.items[itemIndex].componentCost < player.components)
+                if (element.items[itemIndex].woodCost <= player.wood && element.items[itemIndex].metalCost <= player.metal && element.items[itemIndex].componentCost <= player.components)
                 {
                     if (element.items[itemIndex].item != null)
                     {

@@ -135,7 +135,7 @@ public class GameManager : MonoBehaviour
 
     public void Pause()
     {
-        if (!gameOver)
+        if (!gameOver && currentMenu == null || currentMenu == menus[0])
         {
             paused = !paused;
             OpenMenu(0);
@@ -176,19 +176,22 @@ public class GameManager : MonoBehaviour
     public void OpenMenu(int menuOpening)
     {
         //menuOpen = !menuOpen;
-        if(currentMenu != null)
+        if (currentMenu == null)
+        {
+            currentMenu = menus[menuOpening];
+            currentMenu.SetActive(true);
+        }
+        else if(currentMenu != null && currentMenu != menus[menuOpening])
         {
             currentMenu.SetActive(false);
+            currentMenu = menus[menuOpening];
+            currentMenu.SetActive(true);
         }
-
-        currentMenu = menus[menuOpening];
-
-        currentMenu.SetActive(true);
-    }
-
-    public void CloseMenu(int menuClosing)
-    {
-        
+        else
+        {
+            menus[menuOpening].SetActive(false);
+            currentMenu = null;
+        }
     }
 
     public void Quit()
