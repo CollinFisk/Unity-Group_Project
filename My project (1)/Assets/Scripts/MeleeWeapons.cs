@@ -6,6 +6,7 @@ public class MeleeWeapons : MonoBehaviour
 {
     private PlayerController player;
     private GameObject attackZone;
+    public AudioSource attacksound;
 
     public bool canAttack = false;
     public bool heavyAttack = false;
@@ -123,6 +124,7 @@ public class MeleeWeapons : MonoBehaviour
         float speed = SwingSpeed;
         if (heavyAttack) { speed = 0; }
         canAttack = false;
+        attacksound.Play();
         Invoke(nameof(StopSwing), speed);
     }
 

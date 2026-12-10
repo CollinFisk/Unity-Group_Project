@@ -1,11 +1,13 @@
 using System.Collections;
 using Unity.VisualScripting;
+using Unity.Cinemachine;
 using UnityEngine;
 
 [RequireComponent(typeof(Collider2D))]
 public class RangedWeapons : MonoBehaviour
 {
     private PlayerController player;
+    public CameraShake cameraShake;
 
     [Header("Object Refrences")]
     [SerializeField] private GameObject projectile;
@@ -23,6 +25,7 @@ public class RangedWeapons : MonoBehaviour
     [SerializeField] private float projVelocity;
     public float reloadCooldown;
     public float rof;
+    public int fireCameraShake;
 
 
     public int maxDmg;
@@ -154,6 +157,9 @@ public class RangedWeapons : MonoBehaviour
             canFire = false;
             //player.attackingAnim = true;
             Invoke(nameof(CooldownFire), rof);
+            cameraShake.intensity = fireCameraShake;
+            cameraShake.shakeTimer = 0.2f;
+            cameraShake.StartShakeCamera();
         }
     }
 
