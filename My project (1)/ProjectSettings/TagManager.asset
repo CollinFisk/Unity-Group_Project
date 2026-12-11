@@ -21,6 +21,7 @@ TagManager:
   - Shop
   - Teleporter
   - Room
+  - Container
   layers:
   - Default
   - TransparentFX
