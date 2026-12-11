@@ -85,7 +85,6 @@ public class MeleeWeapons : MonoBehaviour
     public void Unequip()
     {
         //player.currentMeleeWeapon = null;
-        Debug.Log(player.GetComponent<PlayerController>().playerWeapons.Count);
         player.GetComponent<PlayerController>().playerWeapons[0] = null;
         for (var i = 1; i < player.GetComponent<PlayerController>().playerWeapons.Count; i++)
         {

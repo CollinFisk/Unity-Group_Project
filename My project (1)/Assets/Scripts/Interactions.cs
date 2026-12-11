@@ -5,6 +5,7 @@ using UnityEngine;
 public class Interactions : MonoBehaviour
 {
     public PlayerController player;
+    public GameObject interactObj;
     public bool canInteract = false;
 
     void Start()
@@ -13,34 +14,16 @@ public class Interactions : MonoBehaviour
     }
     private void OnTriggerStay2D(Collider2D other)
     {
-        if (other.CompareTag("MeleeWeapon"))
-        {
-            canInteract = true;
-
-            if (other.gameObject.transform.IsChildOf(player.transform))
-                player.pickupObj = null;
-            else
-                player.pickupObj = other.gameObject;
-        }
-        if (other.CompareTag("RangedWeapon"))
-        {
-            canInteract = true;
-
-            if (other.gameObject.transform.IsChildOf(player.transform))
-                player.pickupObj = null;
-            else
-                player.pickupObj = other.gameObject;
-        }
-
-        if (other.CompareTag("Ammo"))
+        if (other.CompareTag("Ammo") || other.CompareTag("Shop") || other.CompareTag("Teleporter") || other.CompareTag("Container"))
         {
             canInteract = true;
             player.pickupObj = other.gameObject;
+            interactObj = other.gameObject;
         }
-
-        if (other.CompareTag("Health"))
+        else if (other.CompareTag("Health"))
         {
             player.pickupObj = other.gameObject;
+            interactObj = other.gameObject;
 
             if (player.health < player.maxHealth)
             {
@@ -52,25 +35,48 @@ public class Interactions : MonoBehaviour
             }
         }
 
-        if (other.CompareTag("Shop"))
+        if (!other.gameObject.transform.IsChildOf(player.transform))
         {
-            canInteract = true;
-            player.pickupObj = other.gameObject;
-        }
-
-        if (other.CompareTag("Teleporter"))
-        {
-            canInteract = true;
-            player.pickupObj = other.gameObject;
+            if (other.CompareTag("MeleeWeapon"))
+            {
+                if (other.gameObject.transform.IsChildOf(player.transform))
+                {
+                    player.pickupObj = null;
+                    interactObj = null;
+                }
+                else
+                {
+                    canInteract = true;
+                    player.pickupObj = other.gameObject;
+                    interactObj = other.gameObject;
+                }
+                    
+            }
+        
+            if (other.CompareTag("RangedWeapon"))
+            {
+                if (other.gameObject.transform.IsChildOf(player.transform))
+                {
+                    player.pickupObj = null;
+                    interactObj = null;
+                }
+                else
+                {
+                    canInteract = true;
+                    player.pickupObj = other.gameObject;
+                    interactObj = other.gameObject;
+                }
+            }
         }
     }
 
     private void OnTriggerExit2D(Collider2D other)
     {
-        if (other.CompareTag("Teleporter") || other.CompareTag( "MeleeWeapon") || other.CompareTag( "RangedWeapon") || other.CompareTag( "Ammo") || other.CompareTag( "Health") || other.CompareTag("Shop"))
+        if (other.CompareTag("Container") || other.CompareTag("Teleporter") || other.CompareTag( "MeleeWeapon") || other.CompareTag( "RangedWeapon") || other.CompareTag( "Ammo") || other.CompareTag( "Health") || other.CompareTag("Shop"))
         {
             canInteract = false;
             player.pickupObj = null;
+            interactObj = null;
         }
     }
 }

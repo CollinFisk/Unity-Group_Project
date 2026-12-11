@@ -77,7 +77,7 @@ public class PlayerController : MonoBehaviour
     public int maxResources;
     public int storedWood;
     public int storedMetal;
-    public int storedComponenets;
+    public int storedComponents;
 
     void Start()
     {
@@ -317,9 +317,22 @@ public class PlayerController : MonoBehaviour
                         script.Teleport();
                     }
                 }
+                else if(pickupObj.CompareTag("Container") && context.started)
+                {
+                    storedWood += wood;
+                    wood = 0;
+                    storedMetal += metal;
+                    metal = 0;
+                    storedComponents += components;
+                    components = 0;
+                }
 
-                pickupObj = null;
-                interactions.canInteract = false;
+                //if(!pickupObj.CompareTag("Container") || !pickupObj.CompareTag("Teleporter") || !pickupObj.CompareTag("Shop"))
+                //{
+                    pickupObj = null;
+                    interactions.canInteract = false;
+                //}//*/
+                
             }
         }
     }
