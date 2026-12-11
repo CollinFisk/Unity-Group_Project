@@ -40,8 +40,14 @@ public class CameraShake : MonoBehaviour
             targetZoom = 12f;
             cinemachineCamera.Target.TrackingTarget = bosscam;
         }
+        else
+        {
+            targetZoom = 5.5F;
+            cinemachineCamera.Target.TrackingTarget = player.transform;
 
-        cinemachineCamera.Lens.OrthographicSize = currentZoom;
+        }
+
+            cinemachineCamera.Lens.OrthographicSize = currentZoom;
         if (targetZoom < currentZoom)
         {
             currentZoom -= zoomSpeed;

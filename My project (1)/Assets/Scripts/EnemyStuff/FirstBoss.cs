@@ -12,6 +12,8 @@ public class FirstBoss : MonoBehaviour
     private Transform player;
     public bool bossStart = false;
     private BoxCollider2D bossCollider;
+    public GameObject barrier1;
+    public GameObject barrier2;
 
     [Space]
     [Header("Stats")]
@@ -22,13 +24,13 @@ public class FirstBoss : MonoBehaviour
 
     [Space]
     [Header("Attacks")]
-
+    /*
     [Space]
     [SerializeField] private bool TvAttackEnabled = false;
     [SerializeField] private float TvEnabledTime;
     [SerializeField] private int SpawnedLasersCount;
     [SerializeField] private GameObject laser;
-
+    */
     [Space]
     [SerializeField] private bool summoningEnemies = false;
     [SerializeField] private float summonTime;
@@ -65,12 +67,17 @@ public class FirstBoss : MonoBehaviour
         {
             if (health <= 0)
             {
+                bossStart = false;
+                Destroy(barrier1);
+                Destroy(barrier2);
                 Destroy(transform.gameObject);
+                //CreateCheckpoint();
             }
             //Check if Boss Started Check if Can Attack, Check What Phase, Choose Attack, Attack
 
             //Check if Can Attack
-            if (!TvAttackEnabled && !summoningEnemies && !TossingJunk)
+            
+            if (/*!TvAttackEnabled &&*/ !summoningEnemies && !TossingJunk)
             {
                 canAttack = true;
             }
@@ -78,7 +85,7 @@ public class FirstBoss : MonoBehaviour
             {
                 canAttack = false;
             }
-
+            
             //Check What Phase
             if (health * 4 <= maxHealth * 2 && !secondPhase && canAttack)
             {
@@ -184,4 +191,11 @@ public class FirstBoss : MonoBehaviour
         summoningEnemies = false;
     }
     #endregion
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if(collision.gameObject.CompareTag("Projectile"))
+        {
+            health -= collision.gameObject.GetComponent<BulletDmg>().bulletDmg;
+        }
+    }
 }

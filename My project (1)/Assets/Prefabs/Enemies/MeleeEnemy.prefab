@@ -145,7 +145,7 @@ MonoBehaviour:
   MovingToDestination: 1
   stoppingDistance: 0
   distanceFromStop: 0
-  choosingPoint: 0
+  PatrolBounds: {fileID: 0}
   isFollowing: 0
   isFollowingNpc: 0
   baseSpeed: 2
@@ -155,11 +155,6 @@ MonoBehaviour:
   PatrolWaitTime: 5
   detectionRadius: 5
   runAwayDistance: 0.5
-  PatrolBounds: {fileID: 0}
-  PatrolRadiusLowX: 0
-  PatrolRadiusLowY: 0
-  PatrolRadiusHighX: 0
-  PatrolRadiusHighY: 0
   enemyLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -224,7 +219,7 @@ MonoBehaviour:
   potentialDrops:
   - {fileID: 8570551461361171178, guid: d5ca4f4fbcea2d9408a05302e1f8ebc5, type: 3}
   - {fileID: 2658523668507854715, guid: 5f8dda60396a21b4f8dfff4f730044d6, type: 3}
-  - {fileID: 2521166659738571829, guid: 8efdbf597d2186f4683bf318c46ec501, type: 3}
+  - {fileID: 9106093545105097601, guid: b9202ac56ec25f446904093609a3a035, type: 3}
   maxDrops: 5
   minDrops: 3
 --- !u!70 &4596440255752233004

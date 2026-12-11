@@ -75,9 +75,6 @@ public class PlayerController : MonoBehaviour
     public int components;
     public int totalResources;
     public int maxResources;
-    public int storedWood;
-    public int storedMetal;
-    public int storedComponenets;
 
     void Start()
     {
@@ -277,50 +274,47 @@ public class PlayerController : MonoBehaviour
 
     private void Interact(InputAction.CallbackContext context)
     {
-        if (context.started)
+        if (pickupObj != null && interactions.canInteract)
         {
-            if (pickupObj != null && interactions.canInteract)
+            if (pickupObj.CompareTag("MeleeWeapon") && playerWeapons.Last() == null)
             {
-                if (pickupObj.CompareTag("MeleeWeapon") && playerWeapons.Last() == null)
+                if (pickupObj.TryGetComponent<MeleeWeapons>(out var script)) script.Equip(this);
+            }
+            else if (pickupObj.CompareTag("RangedWeapon"))
+            {
+                if (pickupObj.TryGetComponent<RangedWeapons>(out var script)) script.Equip(this);
+            }
+            else if (pickupObj.CompareTag("Health"))
+            {
+                Destroy(pickupObj);
+                health = maxHealth;
+            }
+            else if (pickupObj.CompareTag("Shop"))
+            {
+                if (pickupObj.TryGetComponent<ShopTemplate>(out var script))
                 {
-                    if (pickupObj.TryGetComponent<MeleeWeapons>(out var script)) script.Equip(this);
-                }
-                else if (pickupObj.CompareTag("RangedWeapon"))
-                {
-                    if (pickupObj.TryGetComponent<RangedWeapons>(out var script)) script.Equip(this);
-                }
-                else if (pickupObj.CompareTag("Health"))
-                {
-                    Destroy(pickupObj);
-                    health = maxHealth;
-                }
-                else if (pickupObj.CompareTag("Shop"))
-                {
-                    if (pickupObj.TryGetComponent<ShopTemplate>(out var script))
+                    gameManager.GetComponent<GameManager>().OpenMenu(script.menuIndex);
+                    if (!gameManager.GetComponent<GameManager>().menuOpen && script.openTab != null && script.itemOpen != null)
                     {
-                        gameManager.GetComponent<GameManager>().OpenMenu(script.menuIndex);
-                        if (!gameManager.GetComponent<GameManager>().menuOpen && script.openTab != null && script.itemOpen != null)
-                        {
-                            script.openTab.SetActive(false);
-                            script.itemOpen = null;
-                            script.openTab = null;
+                        script.openTab.SetActive(false);
+                        script.itemOpen = null;
+                        script.openTab = null;
 
-                            script.infoActive = false;
-                            script.infoPanel.SetActive(script.infoActive);
-                        }
+                        script.infoActive = false;
+                        script.infoPanel.SetActive(script.infoActive);
                     }
                 }
-                else if (pickupObj.CompareTag("Teleporter") && context.started)
+            }
+            else if (pickupObj.CompareTag("Teleporter") && context.started)
+            {
+                if (pickupObj.TryGetComponent<Teleporter>(out var script))
                 {
-                    if (pickupObj.TryGetComponent<Teleporter>(out var script))
-                    {
-                        script.Teleport();
-                    }
+                    script.Teleport();
                 }
+            }
 
                 pickupObj = null;
-                interactions.canInteract = false;
-            }
+            interactions.canInteract = false;
         }
     }
     private void Drop(InputAction.CallbackContext context)
