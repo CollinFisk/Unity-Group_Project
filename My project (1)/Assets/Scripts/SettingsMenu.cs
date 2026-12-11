@@ -8,6 +8,7 @@ using UnityEngine.Audio;
 public class SettingsMenu : MonoBehaviour
 {
     public AudioMixer audioMixer;
+    public AudioSource audioSource;
     public Dropdown resolutionDropdown;
     Resolution[] resolutions;
     
@@ -67,5 +68,9 @@ public class SettingsMenu : MonoBehaviour
     public void SetVolume (float volume)
     {
         audioMixer.SetFloat("MasterAudio", volume);
+    }
+    public void SFXPress()
+    {
+        audioSource.Play();
     }
 }
