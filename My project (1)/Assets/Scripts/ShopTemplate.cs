@@ -95,24 +95,10 @@ public class ShopTemplate : MonoBehaviour
 
         for (int i = 0; i < tabs.Length; i++)
         {
-            tabs[i].tab.gameObject.SetActive(false);
+            tabs[i].tab.SetActive(false);
         }
 
         infoPanel.SetActive(infoActive);
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        /*if (!gameManager.menuOpen)
-        {
-            openTab.SetActive(false);
-            itemOpen = null;
-            openTab = null;
-
-            infoActive = false;
-            infoPanel.SetActive(infoActive);
-        }//*/
     }
 
     public void TabClick(int tab)
@@ -122,12 +108,12 @@ public class ShopTemplate : MonoBehaviour
             if (item.tabIndex == tab && item.tab != openTab)
             {
                 contentBound.GetComponent<ScrollRect>().content = tabs[tab].tab.GetComponent<RectTransform>();
-                item.tab.gameObject.SetActive(true);
+                item.tab.SetActive(true);
                 openTab = item.tab;
             }
             else
             {
-                item.tab.gameObject.SetActive(false);
+                item.tab.SetActive(false);
                 if(item.tab == openTab)
                 {
                     openTab = null;
@@ -148,13 +134,13 @@ public class ShopTemplate : MonoBehaviour
                     itemIndex = product;
                     costText.text = "Wood: " + player.wood + "/" + element.items[product].woodCost + "\nMetal: " + player.metal + "/" + element.items[product].metalCost + "\nComponents: " + player.components + "/" + element.items[product].componentCost;
                     shopUI.GetComponentInChildren<Transform>().GetChild(4).GetComponentInChildren<TextMeshProUGUI>().text = element.items[product].item.name;
-                    if(element.items[product].item.tag == "RangedWeapon")
+                    if(element.items[product].item.CompareTag("RangedWeapon"))
                     {
                         shopUI.GetComponentInChildren<Transform>().GetChild(4).GetChild(2).GetChild(1).gameObject.SetActive(false);
                         shopUI.GetComponentInChildren<Transform>().GetChild(4).GetChild(2).GetChild(0).gameObject.SetActive(true);
                         shopUI.GetComponentInChildren<Transform>().GetChild(4).GetChild(2).GetChild(0).GetChild(2).GetComponentInChildren<TextMeshProUGUI>().text = "Damage: " + element.items[product].item.GetComponent<RangedWeapons>().minDmg + "-" + element.items[product].item.GetComponent<RangedWeapons>().maxDmg + "\nFire Rate: " + (int)(60f / element.items[product].item.GetComponent<RangedWeapons>().rof) + " rnds/min\nReload: " + element.items[product].item.GetComponent<RangedWeapons>().reloadCooldown + " seconds\nMag: " + element.items[product].item.GetComponent<RangedWeapons>().clipSize;
                     }
-                    else if (element.items[product].item.tag == "MeleeWeapon")
+                    else if (element.items[product].item.CompareTag("MeleeWeapon"))
                     {
                         shopUI.GetComponentInChildren<Transform>().GetChild(4).GetChild(2).GetChild(1).gameObject.SetActive(false);
                         shopUI.GetComponentInChildren<Transform>().GetChild(4).GetChild(2).GetChild(0).gameObject.SetActive(true);
