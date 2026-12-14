@@ -1,4 +1,5 @@
 using TMPro;
+using Unity.VectorGraphics;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Slider = UnityEngine.UI.Slider;
@@ -11,135 +12,122 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject[] menus;
     [SerializeField] private GameObject currentMenu;
 
-
-    [Header("TextBoxes")]
+    [Header("TextBoxes/Sliders")]
     [SerializeField] private TextMeshProUGUI clipText;
     [SerializeField] private TextMeshProUGUI ammoText;
     [SerializeField] private TextMeshProUGUI weaponText;
     [SerializeField] private TextMeshProUGUI pickupObjText;
     [SerializeField] private TextMeshProUGUI pausedText;
     [SerializeField] private TextMeshProUGUI gameOverText;
-    //[SerializeField] private TextMeshProUGUI resourcesTotalText;
 
+    [SerializeField] private TextMeshProUGUI ResourceTextWood;
+    [SerializeField] private TextMeshProUGUI ResourceTextComponents;
+    [SerializeField] private TextMeshProUGUI ResourceTextMetal;
+    [SerializeField] private TextMeshProUGUI ResourceTextTotalResources;
 
-    [Header("Sliders")]
     [SerializeField] private Slider healthBar;
 
-
+    [Header("Meta/Values")]
     public bool menuOpen = false;
     public bool paused = false;
     public bool gameOver = false;
     public bool menuGameOver = false;
-
     public int enemyCount = 0;
     public int startEnemyCount = 0;
     public int enemiesKilled = 0;
-
     void Start()
     {
-        player = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerController>();
 
-
-        healthBar = GameObject.Find("healthBar").GetComponent<Slider>();
-
-        clipText = GameObject.Find("clipText").GetComponent<TextMeshProUGUI>();
-        ammoText = GameObject.Find("ammoText").GetComponent<TextMeshProUGUI>();
-
-
-        weaponText = GameObject.Find("weaponName").GetComponent<TextMeshProUGUI>();
-        pickupObjText = GameObject.Find("PickupObjText").GetComponent<TextMeshProUGUI>();
-
-        pausedText = GameObject.Find("pausedText").GetComponent<TextMeshProUGUI>();
-        
-
-        gameOverText = GameObject.Find("gameOverText").GetComponent<TextMeshProUGUI>();
-
-
-        startEnemyCount = GameObject.FindGameObjectsWithTag("MeleeEnemy").Length + GameObject.FindGameObjectsWithTag("RangedEnemy").Length;
-
-
-        enemyCount = startEnemyCount;
-
+        if (GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerController>() != null)
+        {
+            player = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerController>();
+            healthBar = GameObject.Find("healthBar").GetComponent<Slider>();
+            clipText = GameObject.Find("clipText").GetComponent<TextMeshProUGUI>();
+            ammoText = GameObject.Find("ammoText").GetComponent<TextMeshProUGUI>();
+            weaponText = GameObject.Find("weaponName").GetComponent<TextMeshProUGUI>();
+            pickupObjText = GameObject.Find("PickupObjText").GetComponent<TextMeshProUGUI>();
+            pausedText = GameObject.Find("pausedText").GetComponent<TextMeshProUGUI>();
+            gameOverText = GameObject.Find("gameOverText").GetComponent<TextMeshProUGUI>();
+            startEnemyCount = GameObject.FindGameObjectsWithTag("MeleeEnemy").Length + GameObject.FindGameObjectsWithTag("RangedEnemy").Length;
+            enemyCount = startEnemyCount;
+            ResourceTextComponents = GameObject.Find("ComponentsText").GetComponent<TextMeshProUGUI>();
+            ResourceTextMetal = GameObject.Find("MetalText").GetComponent<TextMeshProUGUI>();
+            ResourceTextWood = GameObject.Find("WoodText").GetComponent<TextMeshProUGUI>();
+            ResourceTextTotalResources = GameObject.Find("TotalResourcesText").GetComponent<TextMeshProUGUI>();
+        }
         //Clears all the menus off the screen incase some are active.
         for (var i = 0; i < menus.Length; i++)
         {
             menus[i].SetActive(false);
         }
     }
-
-    // Update is called once per frame
     void Update()
     {
-        if (!gameOver)
+        if (player)
         {
-            
-            healthBar.value = player.health;
-
-            if (player.currentMeleeWeapon)
+            ResourceTextComponents.text = $"Components: {player.components}";
+            ResourceTextMetal.text = $"Metal: {player.metal}";
+            ResourceTextWood.text = $"Wood: {player.wood}";
+            ResourceTextTotalResources.text = $"Total Resources: {player.totalResources} / {player.maxResources}";
+            if (!gameOver)
             {
-
-                clipText.text = " ";
-                weaponText.text = player.currentMeleeWeapon.weaponName;
+                healthBar.value = player.health;
+                if (player.currentMeleeWeapon)
+                {
+                    clipText.text = " ";
+                    weaponText.text = player.currentMeleeWeapon.weaponName;
+                }
+                if (player.currentRangedWeapon)
+                {
+                    clipText.text = "Clip: " + player.currentRangedWeapon.clip + "/" + player.currentRangedWeapon.clipSize;
+                    ammoText.text = "Ammo: " + player.currentRangedWeapon.ammo + "/" + player.currentRangedWeapon.maxAmmo;
+                    weaponText.text = player.currentRangedWeapon.weaponName;
+                }
+                else
+                {
+                    weaponText.text = " ";
+                    clipText.text = " ";
+                    ammoText.text = " ";
+                }
+                if (player.pickupObj != null)
+                {
+                    pickupObjText.text = player.pickupObj.name;
+                }
+                else
+                    pickupObjText.text = " ";
             }
-            if (player.currentRangedWeapon)
+            if (paused)
             {
-                clipText.text = "Clip: " + player.currentRangedWeapon.clip + "/" + player.currentRangedWeapon.clipSize;
-                ammoText.text = "Ammo: " + player.currentRangedWeapon.ammo + "/" + player.currentRangedWeapon.maxAmmo;
-
-                weaponText.text = player.currentRangedWeapon.weaponName;
+                GameObject.Find("PauseMenu").SetActive(true);
+                pausedText.text = "Paused";
             }
             else
+                pausedText.text = " ";
+            if (gameOver)
             {
-                weaponText.text = " ";
-                clipText.text = " ";
-                ammoText.text = " ";
-            }
-
-            if (player.pickupObj != null)
-            {
-                pickupObjText.text = player.pickupObj.name;
+                if (!menuGameOver)
+                {
+                    gameOverText.text = "GAME OVER";
+                    OpenMenu(1);
+                    menuGameOver = true;
+                }
             }
             else
-                pickupObjText.text = " ";
-        }
-        if (paused)
-        {
-            GameObject.Find("PauseMenu").SetActive(true);
-            pausedText.text = "Paused";
-            
-
-        }
-        else
-            pausedText.text = " ";
-
-        if (gameOver)
-        {
-            if (!menuGameOver)
+                gameOverText.text = " ";
+            if (player.health <= 0)
             {
-                gameOverText.text = "GAME OVER";
-                OpenMenu(1);
-                menuGameOver = true;
+                gameOver = true;
+                Time.timeScale = 0;
             }
+            enemiesKilled = startEnemyCount - enemyCount;
         }
-        else
-            gameOverText.text = " ";
-
-        if (player.health <= 0)
-        {
-            gameOver = true;
-            Time.timeScale = 0;
-        }
-        enemiesKilled = startEnemyCount - enemyCount;
     }
-
-
     public void Pause()
     {
         if (!gameOver && currentMenu == null || currentMenu == menus[0])
         {
             paused = !paused;
             OpenMenu(0);
-
             if (paused)
             {
                 Time.timeScale = 0;
@@ -154,7 +142,13 @@ public class GameManager : MonoBehaviour
             }
         }
     }
-
+    public void Inventory()
+    {
+        if (!gameOver && currentMenu == null || currentMenu == menus[6])
+        {
+            OpenMenu(6);
+        }
+    }
     public void LoadLevel(int levelID)
     {
         if (levelID > SceneManager.sceneCountInBuildSettings)
@@ -162,17 +156,14 @@ public class GameManager : MonoBehaviour
         else
             SceneManager.LoadScene(levelID);
     }
-
     public void LoadNextLevel()
     {
         LoadLevel(SceneManager.GetActiveScene().buildIndex + 1);
     }
-
     public void MainMenu()
     {
         LoadLevel(0);
     }
-
     public void OpenMenu(int menuOpening)
     {
         //menuOpen = !menuOpen;
@@ -193,7 +184,12 @@ public class GameManager : MonoBehaviour
             currentMenu = null;
         }
     }
-
+    public void ReturnToBase()
+    {
+        gameOver = false;
+        player.transform.position = new Vector3 (43, 63, 0);
+        player.health = player.maxHealth;
+    }
     public void Quit()
     {
         Application.Quit();

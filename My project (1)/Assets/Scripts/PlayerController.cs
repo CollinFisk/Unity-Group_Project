@@ -186,7 +186,10 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         //Health Check, State Check, 
-
+        if (health <= 0)
+        {
+            DropResources();
+        }
         if (lostHealthCheck > health)
         {
             cameraShake.intensity = 3;
@@ -304,7 +307,6 @@ public class PlayerController : MonoBehaviour
                             script.openTab.SetActive(false);
                             script.itemOpen = null;
                             script.openTab = null;
-
                             script.infoActive = false;
                             script.infoPanel.SetActive(script.infoActive);
                         }
@@ -326,13 +328,8 @@ public class PlayerController : MonoBehaviour
                     storedComponents += components;
                     components = 0;
                 }
-
-                //if(!pickupObj.CompareTag("Container") || !pickupObj.CompareTag("Teleporter") || !pickupObj.CompareTag("Shop"))
-                //{
                     pickupObj = null;
                     interactions.canInteract = false;
-                //}//*/
-                
             }
         }
     }
@@ -346,6 +343,25 @@ public class PlayerController : MonoBehaviour
         {
             currentRangedWeapon.Unequip();
         }
+    }
+    [SerializeField] private GameObject ResourceDropContainer;
+    private void DropResources()
+    {
+        GameObject ResourceCrateMetal = Instantiate(ResourceDropContainer);
+        ResourceCrateMetal.transform.GetChild(1).GetComponent<ResourceScript>().givesMetal = true;
+        ResourceCrateMetal.transform.GetChild(1).GetComponent<ResourceScript>().dropWorth = metal;
+
+        GameObject ResourceCrateComponents = Instantiate(ResourceDropContainer);
+        ResourceCrateComponents.transform.GetChild(1).GetComponent<ResourceScript>().givesComponents = true;
+        ResourceCrateComponents.transform.GetChild(1).GetComponent<ResourceScript>().dropWorth = components;
+
+        GameObject ResourceCrateWood = Instantiate(ResourceDropContainer);
+        ResourceCrateWood.transform.GetChild(1).GetComponent<ResourceScript>().givesWood = true;
+        ResourceCrateWood.transform.GetChild(1).GetComponent<ResourceScript>().dropWorth = wood;
+
+        metal = 0;
+        components = 0;
+        wood = 0;
     }
 
     private void Attack(InputAction.CallbackContext context)
@@ -362,7 +378,6 @@ public class PlayerController : MonoBehaviour
             else if (currentMeleeWeapon && currentMeleeWeapon.canAttack)
             {
                 context.action.ApplyParameterOverride("hold:duration", currentMeleeWeapon.heavyAttkCharge);
-
                 if (context.performed)
                 {
                     currentMeleeWeapon.heavyAttack = true;
@@ -371,7 +386,6 @@ public class PlayerController : MonoBehaviour
                 {
                     currentMeleeWeapon.StartAttack();
                 }
-
             }
             CurrentActionState = PlayerActionStates.Attacking;
         }
@@ -422,8 +436,27 @@ public class PlayerController : MonoBehaviour
             health = maxHealth;
             Destroy(collision.gameObject);
         }
-        if (currentRangedWeapon)
+
+        if (collision.gameObject.CompareTag("Resource") && totalResources < maxResources)
         {
+            if (totalResources < maxResources)
+            {
+                if (collision.gameObject.GetComponent<ResourceScript>().givesWood)
+                {
+                    wood = +collision.gameObject.GetComponent<ResourceScript>().dropWorth;
+                    Destroy(collision.gameObject);
+                }
+                if (collision.gameObject.GetComponent<ResourceScript>().givesComponents)
+                {
+                    components += collision.gameObject.GetComponent<ResourceScript>().dropWorth;
+                    Destroy(collision.gameObject);
+                }
+                if (collision.gameObject.GetComponent<ResourceScript>().givesMetal)
+                {
+                    metal += collision.gameObject.GetComponent<ResourceScript>().dropWorth;
+                    Destroy(collision.gameObject);
+                }
+            }
             if (collision.gameObject.GetComponent<ResourceScript>().givesAmmo && currentRangedWeapon && currentRangedWeapon.ammo < currentRangedWeapon.maxAmmo)
             {
                 currentRangedWeapon.ammo += collision.gameObject.GetComponent<ResourceScript>().dropWorth;
@@ -434,24 +467,5 @@ public class PlayerController : MonoBehaviour
                 Destroy(collision.gameObject);
             }
         }
-        if (collision.gameObject.CompareTag("Resource") && totalResources <maxResources)
-        {
-            if(collision.gameObject.GetComponent<ResourceScript>().givesWood)
-            {
-                wood = +collision.gameObject.GetComponent<ResourceScript>().dropWorth;
-                Destroy(collision.gameObject);
-            }
-            if (collision.gameObject.GetComponent<ResourceScript>().givesComponents)
-            {
-                components += collision.gameObject.GetComponent<ResourceScript>().dropWorth;
-                Destroy(collision.gameObject);
-            }
-            if (collision.gameObject.GetComponent<ResourceScript>().givesMetal)
-            {
-                metal += collision.gameObject.GetComponent<ResourceScript>().dropWorth;
-                Destroy(collision.gameObject);
-            }
-        }
-
     }
 }
