@@ -1937,6 +1937,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SettingsMenu
   audioMixer: {fileID: 24100000, guid: e263f967b4ad1fe4489a9b8534e8a220, type: 2}
+  audioSource: {fileID: 0}
   resolutionDropdown: {fileID: 131759700}
 --- !u!114 &106594132
 MonoBehaviour:
@@ -202444,14 +202445,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FirstBoss
   bossStart: 0
+  barrier1: {fileID: 0}
+  barrier2: {fileID: 0}
   maxHealth: 400
   health: 400
   attackCooldown: 1
   moveColliderCooldown: 0
-  TvAttackEnabled: 0
-  TvEnabledTime: 3
-  SpawnedLasersCount: 1
-  laser: {fileID: 1055046028512931015, guid: c95b3d128815d904097b0b5f213d64da, type: 3}
   summoningEnemies: 0
   summonTime: 2
   summonCount: 1
@@ -205085,7 +205084,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -9.9348755, y: 171.78271}
+  m_AnchoredPosition: {x: -10.227966, y: 171.48218}
   m_SizeDelta: {x: 4214.102, y: 3466.0642}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1118304032
