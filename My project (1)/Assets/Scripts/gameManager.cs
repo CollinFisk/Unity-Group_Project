@@ -113,11 +113,18 @@ public class GameManager : MonoBehaviour
                 }
             }
             else
+            {
                 gameOverText.text = " ";
+            }
             if (player.health <= 0)
             {
                 gameOver = true;
                 Time.timeScale = 0;
+            }
+            else if (player.health > 0 && !paused)
+            {
+                Time.timeScale = 1;
+                gameOver = false;
             }
             enemiesKilled = startEnemyCount - enemyCount;
         }
@@ -189,6 +196,7 @@ public class GameManager : MonoBehaviour
         gameOver = false;
         player.transform.position = new Vector3 (43, 63, 0);
         player.health = player.maxHealth;
+        player.DroppedResources = false;
     }
     public void Quit()
     {

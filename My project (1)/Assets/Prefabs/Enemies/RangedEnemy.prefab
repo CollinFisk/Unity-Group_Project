@@ -206,12 +206,13 @@ MonoBehaviour:
   projectile: {fileID: 3252397241089564035, guid: def7fe29726af174487d23c66b344c36, type: 3}
   firePoint: {fileID: 0}
   canFire: 0
+  fireDisable: 0
   holdToAttack: 1
   reloading: 0
   equipped: 0
   weaponName: 
   projLifespan: 4
-  projVelocity: 150
+  projVelocity: 750
   reloadCooldown: 2
   rof: 1
   maxDmg: 25
@@ -357,21 +358,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyNav
   canSeePlayer: 0
+  seesNpc: 0
+  seenNpc: {fileID: 0}
   patrolling: 0
   MovingToDestination: 1
-  choosingPoint: 0
-  baseSpeed: 2
+  stoppingDistance: 0
+  distanceFromStop: 0
+  PatrolBounds: {fileID: 0}
   isFollowing: 0
-  speed: 2
-  PlayerStopDistance: 4
+  isFollowingNpc: 0
+  baseSpeed: 5
+  speed: 5
+  PlayerStopDistance: 6
   PatrolStopDistance: 0.2
   PatrolWaitTime: 5
-  detectionRadius: 5
-  runAwayDistance: 3
-  PatrolRadiusLowX: -8.7
-  PatrolRadiusLowY: -2.7
-  PatrolRadiusHighX: 11
-  PatrolRadiusHighY: 1
+  detectionRadius: 6.5
+  runAwayDistance: 4
   enemyLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -381,6 +383,9 @@ MonoBehaviour:
   wallLayer:
     serializedVersion: 2
     m_Bits: 8
+  NPCLayer:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!58 &7732968484214581423
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -416,7 +421,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 2.5}
-  m_Radius: 5
+  m_Radius: 6.5
 --- !u!70 &3955275366371459791
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -466,8 +471,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9b0d90ef2d425c4eb5e7a888def812c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RangedEnemy
-  enemyHealth: 50
-  enemyMaxHealth: 50
+  enemyHealth: 75
+  enemyMaxHealth: 75
   potentialDrops:
   - {fileID: 8570551461361171178, guid: d5ca4f4fbcea2d9408a05302e1f8ebc5, type: 3}
   - {fileID: 2658523668507854715, guid: 5f8dda60396a21b4f8dfff4f730044d6, type: 3}

@@ -44,7 +44,6 @@ public class RangedWeapons : MonoBehaviour
     {
         firePoint = transform.GetChild(0);
         canFire = true;
-
     }
 
     void Update()

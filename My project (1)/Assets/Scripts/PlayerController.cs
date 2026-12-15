@@ -43,6 +43,7 @@ public class PlayerController : MonoBehaviour
     public bool stunned = false;
     public float stunDuration;
     [SerializeField] private bool attacking = false;
+    [SerializeField] private GameObject[] ResourceDrops; //0 Metal //1 Components //2 Wood
 
     [Header("References")]
     public MeleeWeapons currentMeleeWeapon;
@@ -55,7 +56,6 @@ public class PlayerController : MonoBehaviour
     public GameObject gameManager;
     public CameraShake cameraShake;
     public FirstBoss firstBoss;
-
 
     private Rigidbody2D rb;
     private PlayerInput inputComponent;
@@ -78,25 +78,20 @@ public class PlayerController : MonoBehaviour
     public int storedWood;
     public int storedMetal;
     public int storedComponents;
-
     void Start()
     {
         if (weaponSlot == null) weaponSlot = transform.GetChild(0);
-
         gameManager = GameObject.Find("gameManager");
         interactObject = GameObject.Find("PlayerInteractor").transform;
         interactions = interactObject.GetComponent<Interactions>();
         rb = GetComponent<Rigidbody2D>();
         inputComponent = GetComponent<PlayerInput>();
         lostHealthCheck = maxHealth;
-
-        for (int i = 0; i < maxWeapons; i++) 
+        for (int i = 0; i < maxWeapons; i++)
         {
             playerWeapons.Add(null);
         }
-        
     }
-
     private void OnEnable()
     {
         if (inputComponent != null && inputComponent.actions != null)
@@ -108,7 +103,6 @@ public class PlayerController : MonoBehaviour
             dropAction = inputComponent.actions.FindAction("Drop");
             equipNextWeaponAction = inputComponent.actions.FindAction("equipNextWeapon");
             blockAction = inputComponent.actions.FindAction("Block");
-
             if (moveAction != null) { moveAction.performed += Move; moveAction.canceled += Move; }
             if (interactAction != null) interactAction.performed += Interact;
             if (attackAction != null) { attackAction.performed += Attack; attackAction.canceled += Attack; }
@@ -116,10 +110,8 @@ public class PlayerController : MonoBehaviour
             if (dropAction != null) dropAction.performed += Drop;
             if (equipNextWeaponAction != null) equipNextWeaponAction.performed += EquipNextWeapon;
             if (blockAction != null) { blockAction.performed += Block; blockAction.canceled += Block; }
-
         }
     }
-
     private void OnDisable()
     {
         if (moveAction != null) { moveAction.performed -= Move; moveAction.canceled -= Move; }
@@ -149,7 +141,6 @@ public class PlayerController : MonoBehaviour
                 break;
         }
     }
-
     public PlayerActionStates CurrentActionState { get; private set; } = PlayerActionStates.Idle;
 
     public int actionStates;
@@ -182,13 +173,14 @@ public class PlayerController : MonoBehaviour
             moveInput = Vector2.zero;
         }
     }
-
+    public bool DroppedResources;
     void Update()
     {
         //Health Check, State Check, 
-        if (health <= 0)
+        if (health <= 0 && !DroppedResources)
         {
             DropResources();
+            DroppedResources = true;
         }
         if (lostHealthCheck > health)
         {
@@ -197,7 +189,6 @@ public class PlayerController : MonoBehaviour
             cameraShake.StartShakeCamera();
             lostHealthCheck--;
         }
-
         if (stunned)
         {
             Invoke(nameof(RecoverStun), stunDuration);
@@ -212,51 +203,40 @@ public class PlayerController : MonoBehaviour
             totalResources = wood + metal + components; //When adding new resources add them to this
             interactObject.SetPositionAndRotation(transform.position, transform.rotation);
         }
-            if (playerWeapons[0] != null)
+        if (playerWeapons[0] != null)
+        {
+            Transform activeWeapon = playerWeapons[0].transform;
+            activeWeapon.gameObject.SetActive(true);
+            //Debug.Log(activeWeapon.gameObject);
+            if (activeWeapon.CompareTag("MeleeWeapon"))
             {
-                Transform activeWeapon = playerWeapons[0].transform;
-                activeWeapon.gameObject.SetActive(true);
-                //Debug.Log(activeWeapon.gameObject);
-                if (activeWeapon.CompareTag("MeleeWeapon"))
-                {
-                    currentMeleeWeapon = activeWeapon.GetComponent<MeleeWeapons>();
-                    currentRangedWeapon = null;
-
-                    if (currentMeleeWeapon != null && currentMeleeWeapon.heavyAttack && Input.GetMouseButtonUp(0))
-                    {
-                        currentMeleeWeapon.StartAttack();
-                    }
-                    return;
-                }
-                else if (activeWeapon.CompareTag("RangedWeapon"))
-                {
-                    currentRangedWeapon = activeWeapon.GetComponent<RangedWeapons>();
-                    currentMeleeWeapon = null;
-
-                    if (currentRangedWeapon != null && currentRangedWeapon.holdToAttack && attacking)
-                    {
-                        currentRangedWeapon.Fire();
-                    }
-                    return;
-                }
-            }
-            else
-            {
-                currentMeleeWeapon = null;
+                currentMeleeWeapon = activeWeapon.GetComponent<MeleeWeapons>();
                 currentRangedWeapon = null;
+                if (currentMeleeWeapon != null && currentMeleeWeapon.heavyAttack && Input.GetMouseButtonUp(0))
+                {
+                    currentMeleeWeapon.StartAttack();
+                }
+                return;
             }
-        
-        /*
-        if (firstBoss.bossStart)
+            else if (activeWeapon.CompareTag("RangedWeapon"))
             {
-            cameraShake = C
+                currentRangedWeapon = activeWeapon.GetComponent<RangedWeapons>();
+                currentMeleeWeapon = null;
+                if (currentRangedWeapon != null && currentRangedWeapon.holdToAttack && attacking)
+                {
+                    currentRangedWeapon.Fire();
+                }
+                return;
+            }
         }
-        */
+        else
+        {
+            currentMeleeWeapon = null;
+            currentRangedWeapon = null;
+        }
     }
-
     private void EquipNextWeapon(InputAction.CallbackContext context)
     {
-        
         if (context.canceled && playerWeapons[0])
         {
             GameObject temp = playerWeapons[0];
@@ -269,15 +249,13 @@ public class PlayerController : MonoBehaviour
                     playerWeapons[i] = null;
                 }
             }
-            playerWeapons[filledWeaponSlots-1] = temp;
+            playerWeapons[filledWeaponSlots - 1] = temp;
         }
     }
-
     private void Move(InputAction.CallbackContext context)
     {
         moveInput = context.ReadValue<Vector2>();
     }
-
     private void Interact(InputAction.CallbackContext context)
     {
         if (context.started)
@@ -319,7 +297,7 @@ public class PlayerController : MonoBehaviour
                         script.Teleport();
                     }
                 }
-                else if(pickupObj.CompareTag("Container") && context.started)
+                else if (pickupObj.CompareTag("Container") && context.started)
                 {
                     storedWood += wood;
                     wood = 0;
@@ -328,42 +306,46 @@ public class PlayerController : MonoBehaviour
                     storedComponents += components;
                     components = 0;
                 }
-                    pickupObj = null;
-                    interactions.canInteract = false;
+                pickupObj = null;
+                interactions.canInteract = false;
             }
         }
     }
     private void Drop(InputAction.CallbackContext context)
     {
-        if(currentMeleeWeapon && context.performed)
+        if (currentMeleeWeapon && context.performed)
         {
             currentMeleeWeapon.Unequip();
         }
-        if(currentRangedWeapon && context.performed)
+        if (currentRangedWeapon && context.performed)
         {
             currentRangedWeapon.Unequip();
         }
     }
-    [SerializeField] private GameObject ResourceDropContainer;
     private void DropResources()
     {
-        GameObject ResourceCrateMetal = Instantiate(ResourceDropContainer);
-        ResourceCrateMetal.transform.GetChild(1).GetComponent<ResourceScript>().givesMetal = true;
-        ResourceCrateMetal.transform.GetChild(1).GetComponent<ResourceScript>().dropWorth = metal;
-
-        GameObject ResourceCrateComponents = Instantiate(ResourceDropContainer);
-        ResourceCrateComponents.transform.GetChild(1).GetComponent<ResourceScript>().givesComponents = true;
-        ResourceCrateComponents.transform.GetChild(1).GetComponent<ResourceScript>().dropWorth = components;
-
-        GameObject ResourceCrateWood = Instantiate(ResourceDropContainer);
-        ResourceCrateWood.transform.GetChild(1).GetComponent<ResourceScript>().givesWood = true;
-        ResourceCrateWood.transform.GetChild(1).GetComponent<ResourceScript>().dropWorth = wood;
-
+        if (metal > 0)
+        {
+            GameObject ResourceCrateMetal = Instantiate(ResourceDrops[0]);
+            ResourceCrateMetal.transform.GetChild(1).GetComponent<ResourceScript>().givesMetal = true;
+            ResourceCrateMetal.transform.GetChild(1).GetComponent<ResourceScript>().dropWorth = metal;
+        }
+        if (components > 0)
+        {
+            GameObject ResourceCrateComponents = Instantiate(ResourceDrops[1]);
+            ResourceCrateComponents.transform.GetChild(1).GetComponent<ResourceScript>().givesComponents = true;
+            ResourceCrateComponents.transform.GetChild(1).GetComponent<ResourceScript>().dropWorth = components;
+        }
+        if (wood > 0)
+        {
+            GameObject ResourceCrateWood = Instantiate(ResourceDrops[2]);
+            ResourceCrateWood.transform.GetChild(1).GetComponent<ResourceScript>().givesWood = true;
+            ResourceCrateWood.transform.GetChild(1).GetComponent<ResourceScript>().dropWorth = wood;
+        }
         metal = 0;
         components = 0;
         wood = 0;
     }
-
     private void Attack(InputAction.CallbackContext context)
     {
         if (CurrentActionState != PlayerActionStates.Attacking || CurrentActionState != PlayerActionStates.Blocking)
@@ -390,7 +372,6 @@ public class PlayerController : MonoBehaviour
             CurrentActionState = PlayerActionStates.Attacking;
         }
     }
-
     private void RecoverStun()
     {
         CurrentMoveState = PlayerMoveStates.CanMove;
@@ -400,7 +381,6 @@ public class PlayerController : MonoBehaviour
     {
         stunned = false;
     }
-
     private void Reload(InputAction.CallbackContext context)
     {
         if (currentRangedWeapon && !currentRangedWeapon.reloading)
@@ -408,19 +388,17 @@ public class PlayerController : MonoBehaviour
             currentRangedWeapon.Reload();
         }
     }
-
     private void Block(InputAction.CallbackContext context)
     {
         if (currentMeleeWeapon && context.started)
         {
             blocking = true;
         }
-        else if(currentMeleeWeapon && context.canceled)
+        else if (currentMeleeWeapon && context.canceled)
         {
             blocking = false;
         }
     }
-
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("EnemyAttackZone"))
@@ -436,7 +414,15 @@ public class PlayerController : MonoBehaviour
             health = maxHealth;
             Destroy(collision.gameObject);
         }
-
+        if (collision.gameObject.CompareTag("Ammo") && collision.gameObject.GetComponent<ResourceScript>().givesAmmo && currentRangedWeapon && currentRangedWeapon.ammo < currentRangedWeapon.maxAmmo)
+        {
+            currentRangedWeapon.ammo += collision.gameObject.GetComponent<ResourceScript>().dropWorth;
+            if (currentRangedWeapon.ammo > currentRangedWeapon.maxAmmo)
+            {
+                currentRangedWeapon.ammo = currentRangedWeapon.maxAmmo;
+            }
+            Destroy(collision.gameObject);
+        }
         if (collision.gameObject.CompareTag("Resource") && totalResources < maxResources)
         {
             if (totalResources < maxResources)
@@ -456,15 +442,6 @@ public class PlayerController : MonoBehaviour
                     metal += collision.gameObject.GetComponent<ResourceScript>().dropWorth;
                     Destroy(collision.gameObject);
                 }
-            }
-            if (collision.gameObject.GetComponent<ResourceScript>().givesAmmo && currentRangedWeapon && currentRangedWeapon.ammo < currentRangedWeapon.maxAmmo)
-            {
-                currentRangedWeapon.ammo += collision.gameObject.GetComponent<ResourceScript>().dropWorth;
-                if (currentRangedWeapon.ammo > currentRangedWeapon.maxAmmo)
-                {
-                    currentRangedWeapon.ammo = currentRangedWeapon.maxAmmo;
-                }
-                Destroy(collision.gameObject);
             }
         }
     }

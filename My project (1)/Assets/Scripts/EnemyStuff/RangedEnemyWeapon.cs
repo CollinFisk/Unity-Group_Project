@@ -10,6 +10,7 @@ public class RangedEnemyWeapon : MonoBehaviour
 
     [Header("Meta Attributes")]
     public bool canFire = false;
+    public bool fireDisable = false;
     public bool holdToAttack = true;
     public bool reloading = false;
     public bool equipped = false;
@@ -52,7 +53,7 @@ public class RangedEnemyWeapon : MonoBehaviour
 
     public void Fire()
     {
-        if (clip > 0 && canFire && !reloading)
+        if (clip > 0 && canFire && !reloading && !fireDisable)
         {
             GameObject p = Instantiate(projectile, firePoint.position, transform.rotation);
             p.GetComponent<Rigidbody2D>().AddForce(firePoint.transform.up * projVelocity);
@@ -66,6 +67,14 @@ public class RangedEnemyWeapon : MonoBehaviour
         else if (clip == 0)
         {
             Reload();
+        }
+        else if(fireDisable)
+        {
+            Debug.Log("Fire Disabled");
+        }
+        else if(!canFire)
+        {
+            Debug.Log("Couldnt Fire");
         }
     }
 

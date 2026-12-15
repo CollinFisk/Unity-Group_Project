@@ -1,5 +1,7 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.UIElements;
 [RequireComponent(typeof(CircleCollider2D))]
 [RequireComponent(typeof(Rigidbody2D))]
 public class EnemyNav : MonoBehaviour
@@ -48,6 +50,7 @@ public class EnemyNav : MonoBehaviour
     [Header("Pathing")]
     [SerializeField] private Vector3 destination;
     [SerializeField] private LayerMask wallLayer;
+    [SerializeField] private LayerMask NPCLayer;
 
     void Start()
     {
@@ -77,8 +80,9 @@ public class EnemyNav : MonoBehaviour
         Vector2 direction = (Vector2)player.transform.position - origin;
         float distance = direction.magnitude;
         direction.Normalize();
-        RaycastHit2D hit = Physics2D.Raycast(origin, direction, distance, wallLayer);
-        if (hit.collider != null)
+        RaycastHit2D hitWall = Physics2D.Raycast(origin, direction, distance, wallLayer);
+        RaycastHit2D hitEnemy = Physics2D.Raycast(origin, direction, distance, enemyLayer);
+        if (hitWall.collider != null)
         {
             canSeePlayer = false;
             isFollowing = false;
@@ -87,10 +91,26 @@ public class EnemyNav : MonoBehaviour
         {
             canSeePlayer = true;
         }
-
+        if (hitEnemy)
+        {
+            if (hitEnemy.transform.gameObject != this.gameObject)
+            {
+                if (transform.GetComponent<RangedEnemy>())
+                {
+                    transform.GetComponentInChildren<RangedEnemyWeapon>().fireDisable = true;
+                }
+            }
+            else
+            {
+                if (transform.GetComponent<RangedEnemy>())
+                {
+                    transform.GetComponentInChildren<RangedEnemyWeapon>().fireDisable = false;
+                }
+            }
+        }
         if (seenNpc)
         {
-            RaycastHit2D hitNpc = Physics2D.Raycast(transform.position, (seenNpc.position - transform.position), (seenNpc.position - transform.position).magnitude, wallLayer);
+            RaycastHit2D hitNpc = Physics2D.Raycast(transform.position, (seenNpc.position - transform.position), (seenNpc.position - transform.position).magnitude, NPCLayer);
             if (hitNpc.collider != null)
             {
                 seesNpc = false;
@@ -243,7 +263,7 @@ public class EnemyNav : MonoBehaviour
 
         foreach (Collider2D other in nearbyEnemies)
         {
-            // Skip ourselves
+            // Skip itself
             if (other.gameObject == this.gameObject || other.isTrigger)
                 continue;
 
