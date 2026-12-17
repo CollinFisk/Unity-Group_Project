@@ -56,7 +56,6 @@ public class PlayerController : MonoBehaviour
     public GameObject gameManager;
     public CameraShake cameraShake;
     public FirstBoss firstBoss;
-    public AudioSource playerspeaker;
 
     private Rigidbody2D rb;
     private PlayerInput inputComponent;
@@ -189,7 +188,6 @@ public class PlayerController : MonoBehaviour
             cameraShake.shakeTimer = 0.25f;
             cameraShake.StartShakeCamera();
             lostHealthCheck--;
-            playerspeaker.Play();
         }
         if (stunned)
         {

@@ -12,8 +12,6 @@ public class MeleeEnemy : MonoBehaviour
     [SerializeField] private GameObject[] potentialDrops;
     [SerializeField] private int maxDrops;
     [SerializeField] private int minDrops = 1;
-    public AudioClip[] SFX;
-    private AudioSource speaker;
     void Start()
     {
         gameManager = GameObject.Find("gameManager").GetComponent<GameManager>();
@@ -31,8 +29,6 @@ public class MeleeEnemy : MonoBehaviour
             Destroy(transform.gameObject);
             DropGoodies(minDrops, maxDrops);
             gameManager.enemyCount--;
-            gameObject.GetComponent<AudioSource>().clip = SFX[1];
-            gameObject.GetComponent<AudioSource>().Play();
         }
     }
 

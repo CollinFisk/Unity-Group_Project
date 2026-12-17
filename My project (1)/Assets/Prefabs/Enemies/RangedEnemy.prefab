@@ -235,7 +235,6 @@ GameObject:
   - component: {fileID: 7732968484214581423}
   - component: {fileID: 3955275366371459791}
   - component: {fileID: 175672076947845091}
-  - component: {fileID: 3598203592609105443}
   m_Layer: 7
   m_Name: RangedEnemy
   m_TagString: RangedEnemy
@@ -368,7 +367,6 @@ MonoBehaviour:
   PatrolBounds: {fileID: 0}
   isFollowing: 0
   isFollowingNpc: 0
-<<<<<<< Updated upstream
   baseSpeed: 5
   speed: 5
   PlayerStopDistance: 6
@@ -376,15 +374,6 @@ MonoBehaviour:
   PatrolWaitTime: 5
   detectionRadius: 6.5
   runAwayDistance: 4
-=======
-  baseSpeed: 2
-  speed: 2
-  PlayerStopDistance: 4
-  PatrolStopDistance: 0.2
-  PatrolWaitTime: 5
-  detectionRadius: 5
-  runAwayDistance: 3
->>>>>>> Stashed changes
   enemyLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -490,103 +479,3 @@ MonoBehaviour:
   - {fileID: 2521166659738571829, guid: 8efdbf597d2186f4683bf318c46ec501, type: 3}
   maxDrops: 3
   minDrops: 3
-  SFX:
-  - {fileID: 8300000, guid: 9fb65a4968259d6488a1a37c9d83dd63, type: 3}
-  - {fileID: 8300000, guid: 10e5149a25e72924183367dd93b3fb09, type: 3}
---- !u!82 &3598203592609105443
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7385136680127754438}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: -3614978139641991684, guid: e263f967b4ad1fe4489a9b8534e8a220, type: 2}
-  m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
-  m_Volume: 0.186
-  m_Pitch: 1
-  Loop: 0
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
