@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 9153836686766661284}
   - component: {fileID: 8272049429600943183}
   - component: {fileID: 4596440255752233004}
+  - component: {fileID: 8770014800207461573}
   m_Layer: 7
   m_Name: MeleeEnemy
   m_TagString: MeleeEnemy
@@ -222,6 +223,10 @@ MonoBehaviour:
   - {fileID: 9106093545105097601, guid: b9202ac56ec25f446904093609a3a035, type: 3}
   maxDrops: 5
   minDrops: 3
+  SFX:
+  - {fileID: 8300000, guid: d6f6d13d735b0c8409500f8007392123, type: 3}
+  - {fileID: 8300000, guid: 10e5149a25e72924183367dd93b3fb09, type: 3}
+  - {fileID: 8300000, guid: 21cb82ff111de6c42b2bbaf50f8f246c, type: 3}
 --- !u!70 &4596440255752233004
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -259,6 +264,103 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 1, y: 1}
   m_Direction: 0
+--- !u!82 &8770014800207461573
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 725927718894607776}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: -3614978139641991684, guid: e263f967b4ad1fe4489a9b8534e8a220, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &4184424304905091657
 GameObject:
   m_ObjectHideFlags: 0
@@ -568,6 +670,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1278405be44c01b4499fd7609d028131, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMeleeWeapon
+  enemy: {fileID: 725927718894607776}
   attacking: 0
   maxDmg: 20
   minDmg: 10

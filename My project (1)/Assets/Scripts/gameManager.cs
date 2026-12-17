@@ -11,7 +11,7 @@ public class GameManager : MonoBehaviour
     [Header("UI Menus")]
     [SerializeField] private GameObject[] menus;
     [SerializeField] private GameObject currentMenu;
-
+    
     [Header("TextBoxes/Sliders")]
     [SerializeField] private TextMeshProUGUI clipText;
     [SerializeField] private TextMeshProUGUI ammoText;
@@ -37,7 +37,6 @@ public class GameManager : MonoBehaviour
     public int enemiesKilled = 0;
     void Start()
     {
-
         if (GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerController>() != null)
         {
             player = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerController>();

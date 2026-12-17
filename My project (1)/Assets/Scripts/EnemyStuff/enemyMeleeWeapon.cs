@@ -4,6 +4,7 @@ using UnityEngine;
 public class EnemyMeleeWeapon : MonoBehaviour
 {
     private GameObject attackZone;
+    [SerializeField] public GameObject enemy;
     public bool attacking;
     public int maxDmg;
     public int minDmg;
@@ -17,12 +18,14 @@ public class EnemyMeleeWeapon : MonoBehaviour
     private void Start()
     {
         attackZone = transform.GetChild(0).gameObject;
+        //enemy = gameObject.GetComponentInParent<GameObject>();
     }
 
     public void StartAttack()
     {
         attacking = true;
         Invoke(nameof(StopSwing), SwingSpeed);
+        
     }
     private void StopSwing()
     {

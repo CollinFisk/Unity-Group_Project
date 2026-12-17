@@ -16,6 +16,13 @@ public class enemyMeleeWeaponAttackPoint : MonoBehaviour
             other.gameObject.GetComponent<PlayerController>().stunned = true;
             other.gameObject.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
             other.gameObject.GetComponent<Rigidbody2D>().AddForce(transform.up * weapon.knockbackForce);
+            gameObject.GetComponentInParent<AudioSource>().clip = weapon.enemy.GetComponent<MeleeEnemy>().SFX[0];
+            gameObject.GetComponentInParent<AudioSource>().Play();
+        }
+        else
+        {
+            gameObject.GetComponentInParent<AudioSource>().clip = weapon.enemy.GetComponent<MeleeEnemy>().SFX[2];
+            gameObject.GetComponentInParent<AudioSource>().Play();
         }
         if (other.gameObject.CompareTag("Destroyable"))
         {

@@ -7,6 +7,7 @@ public class RangedEnemyWeapon : MonoBehaviour
     [Header("Object Refrences")]
     public GameObject projectile;
     public Transform firePoint;
+   
 
     [Header("Meta Attributes")]
     public bool canFire = false;
@@ -28,6 +29,7 @@ public class RangedEnemyWeapon : MonoBehaviour
     public int clip;
     public int clipSize;
     public int knockbackForce;
+
 
     void Start()
     {
@@ -61,6 +63,7 @@ public class RangedEnemyWeapon : MonoBehaviour
             p.GetComponent<BulletDmg>().bulletKnockback = knockbackForce;
             Destroy(p, projLifespan);
             clip--;
+           
             canFire = false;
             Invoke(nameof(CooldownFire), rof);
         }
