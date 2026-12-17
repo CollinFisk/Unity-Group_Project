@@ -44,6 +44,8 @@ public class PlayerController : MonoBehaviour
     public float stunDuration;
     [SerializeField] private bool attacking = false;
     [SerializeField] private GameObject[] ResourceDrops; //0 Metal //1 Components //2 Wood
+    public AudioClip[] SFX;
+    private AudioSource speaker;
 
     [Header("References")]
     public MeleeWeapons currentMeleeWeapon;
@@ -187,6 +189,8 @@ public class PlayerController : MonoBehaviour
             cameraShake.intensity = 3;
             cameraShake.shakeTimer = 0.25f;
             cameraShake.StartShakeCamera();
+            gameObject.GetComponent<AudioSource>().clip = SFX[0];
+            gameObject.GetComponent<AudioSource>().Play();
             lostHealthCheck--;
         }
         if (stunned)

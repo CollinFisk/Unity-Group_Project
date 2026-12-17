@@ -13,6 +13,9 @@ public class RangedEnemy : MonoBehaviour
     public GameObject[] potentialDrops;
     public int maxDrops;
     public int minDrops = 1;
+    public AudioClip[] SFX;
+    private AudioSource speaker;
+
     void Start()
     {
         gameManager = GameObject.Find("gameManager").GetComponent<GameManager>();
@@ -25,12 +28,17 @@ public class RangedEnemy : MonoBehaviour
     {
         if (enemyHealth <= 0)
         {
+            gameObject.GetComponent<AudioSource>().clip = SFX[1];
+            gameObject.GetComponent<AudioSource>().Play();
+
             Destroy(transform.gameObject);
             gameManager.enemyCount--;
         }
 
         if (enemyNav.isFollowing && weapon.canFire && !weapon.reloading)
         {
+            gameObject.GetComponent<AudioSource>().clip = SFX[0];
+            gameObject.GetComponent<AudioSource>().Play();
             weapon.Fire();
         }
     }

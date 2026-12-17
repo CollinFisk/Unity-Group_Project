@@ -127,6 +127,9 @@ MonoBehaviour:
   ammo: 25
   maxAmmo: 50
   knockbackForce: 500
+  SFX:
+  - {fileID: 8300000, guid: c83360f60af6d644ba05e8134364e783, type: 3}
+  - {fileID: 8300000, guid: f52eea07cf4e16e468a4a621bbf205be, type: 3}
 --- !u!70 &5899764387779398973
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

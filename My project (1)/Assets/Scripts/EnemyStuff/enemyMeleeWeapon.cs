@@ -8,7 +8,7 @@ public class EnemyMeleeWeapon : MonoBehaviour
     public int maxDmg;
     public int minDmg;
     public float knockbackForce;
-
+    [SerializeField] public GameObject enemy;
 
     [SerializeField] private float SwingSpeed;
     [SerializeField] private float SwingCooldown;

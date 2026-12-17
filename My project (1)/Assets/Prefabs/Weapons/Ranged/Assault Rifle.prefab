@@ -108,6 +108,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4270cff06ddb61941a04cede6cb44e32, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RangedWeapons
+  cameraShake: {fileID: 0}
   projectile: {fileID: 3252397241089564035, guid: def7fe29726af174487d23c66b344c36, type: 3}
   canFire: 0
   holdToAttack: 1
@@ -118,6 +119,7 @@ MonoBehaviour:
   projVelocity: 150
   reloadCooldown: 2
   rof: 0.1
+  fireCameraShake: 0
   maxDmg: 25
   minDmg: 20
   clip: 10
@@ -125,6 +127,9 @@ MonoBehaviour:
   ammo: 25
   maxAmmo: 50
   knockbackForce: 500
+  SFX:
+  - {fileID: 8300000, guid: ee42f69271c90f94fb9c9114d433721c, type: 3}
+  - {fileID: 8300000, guid: 118749cd70786554296e2daab9b9b13f, type: 3}
 --- !u!70 &5899764387779398973
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

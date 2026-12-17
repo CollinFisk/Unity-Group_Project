@@ -39,6 +39,8 @@ public class RangedWeapons : MonoBehaviour
     public int maxAmmo;
     public int knockbackForce;
 
+    public AudioClip[] SFX;
+    private AudioSource speaker;
 
     void Start()
     {
@@ -125,7 +127,8 @@ public class RangedWeapons : MonoBehaviour
             return;
 
         int reloadCount = clipSize - clip;
-
+        gameObject.GetComponent<AudioSource>().clip = SFX[0];
+        gameObject.GetComponent<AudioSource>().Play();
         if (ammo < reloadCount)
         {
             clip += ammo;
@@ -155,6 +158,8 @@ public class RangedWeapons : MonoBehaviour
             canFire = false;
             //player.attackingAnim = true;
             Invoke(nameof(CooldownFire), rof);
+            gameObject.GetComponent<AudioSource>().clip = SFX[1];
+            gameObject.GetComponent<AudioSource>().Play();
             cameraShake.intensity = fireCameraShake;
             cameraShake.shakeTimer = 0.2f;
             cameraShake.StartShakeCamera();
